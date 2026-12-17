@@ -1,17 +1,15 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>EMT Conduit Bending Calculator</title>
-    <!-- Web App / Add to Home Screen Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="EMT Bend Pro">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#09090b">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -73,65 +71,72 @@
         </div>
     </header>
 
-    <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 space-y-4">
+    <main class="flex-1 max-w-lg w-full mx-auto px-3 pt-2.5 space-y-2.5">
 
         <!-- 1. Pipe Size Selector -->
         <section>
-            <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">1. Conduit Size (EMT)</label>
-                <span id="pipeMetaBadge" class="text-[11px] font-mono font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">Deduct: 5" | Gain: 2 5/8"</span>
+            <div class="flex items-center justify-between mb-1">
+                <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">1. Conduit Size (EMT)</label>
+                <span id="pipeMetaBadge" class="text-[10px] font-mono font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">Deduct: 5" | Gain: 2 5/8"</span>
             </div>
-            <div class="grid grid-cols-3 gap-2.5">
-                <button type="button" onclick="setPipeSize('0.5')" id="pipe-0.5" class="btn-press pipe-btn py-3.5 px-2 rounded-xl border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
-                    <span class="text-xl leading-none">1/2"</span>
-                    <span class="text-[10px] mt-1 font-semibold uppercase tracking-wide opacity-80">Deduct 5"</span>
+            <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="setPipeSize('0.5')" id="pipe-0.5" class="btn-press pipe-btn py-2 px-2 rounded-lg border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
+                    <span class="text-base leading-none">1/2"</span>
+                    <span class="text-[9px] mt-0.5 font-semibold uppercase tracking-wide opacity-80">Deduct 5"</span>
                 </button>
-                <button type="button" onclick="setPipeSize('0.75')" id="pipe-0.75" class="btn-press pipe-btn py-3.5 px-2 rounded-xl border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
-                    <span class="text-xl leading-none">3/4"</span>
-                    <span class="text-[10px] mt-1 font-semibold uppercase tracking-wide opacity-80">Deduct 6"</span>
+                <button type="button" onclick="setPipeSize('0.75')" id="pipe-0.75" class="btn-press pipe-btn py-2 px-2 rounded-lg border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
+                    <span class="text-base leading-none">3/4"</span>
+                    <span class="text-[9px] mt-0.5 font-semibold uppercase tracking-wide opacity-80">Deduct 6"</span>
                 </button>
-                <button type="button" onclick="setPipeSize('1')" id="pipe-1" class="btn-press pipe-btn py-3.5 px-2 rounded-xl border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
-                    <span class="text-xl leading-none">1"</span>
-                    <span class="text-[10px] mt-1 font-semibold uppercase tracking-wide opacity-80">Deduct 8"</span>
+                <button type="button" onclick="setPipeSize('1')" id="pipe-1" class="btn-press pipe-btn py-2 px-2 rounded-lg border-2 font-extrabold text-center transition flex flex-col items-center justify-center">
+                    <span class="text-base leading-none">1"</span>
+                    <span class="text-[9px] mt-0.5 font-semibold uppercase tracking-wide opacity-80">Deduct 8"</span>
                 </button>
             </div>
         </section>
 
         <!-- 2. Bend Type Selector -->
         <section>
-            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">2. Select Bend Type</label>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
-                <button type="button" onclick="setBendType('stub90')" id="tab-stub90" class="btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border font-bold text-sm transition whitespace-nowrap">90° Stub-Up</button>
-                <button type="button" onclick="setBendType('offset')" id="tab-offset" class="btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border font-bold text-sm transition whitespace-nowrap">Offset</button>
-                <button type="button" onclick="setBendType('saddle3')" id="tab-saddle3" class="btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border font-bold text-sm transition whitespace-nowrap">3-Point Saddle</button>
-                <button type="button" onclick="setBendType('saddle4')" id="tab-saddle4" class="btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border font-bold text-sm transition whitespace-nowrap">4-Point Saddle</button>
-                <button type="button" onclick="setBendType('back2back')" id="tab-back2back" class="btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border font-bold text-sm transition whitespace-nowrap">Back-to-Back 90°</button>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">2. Select Bend Type</label>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3">
+                <button type="button" onclick="setBendType('stub90')" id="tab-stub90" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">90° Stub-Up</button>
+                <button type="button" onclick="setBendType('offset')" id="tab-offset" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">Offset</button>
+                <button type="button" onclick="setBendType('stubOffset')" id="tab-stubOffset" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">90° + Offset</button>
+                <button type="button" onclick="setBendType('saddle3')" id="tab-saddle3" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">3-Point Saddle</button>
+                <button type="button" onclick="setBendType('saddle4')" id="tab-saddle4" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">4-Point Saddle</button>
+                <button type="button" onclick="setBendType('back2back')" id="tab-back2back" class="btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap">Back-to-Back 90°</button>
             </div>
         </section>
 
         <!-- 3. Inputs Card -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 shadow-xl space-y-4">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
-                <h2 id="bendTitle" class="text-base font-extrabold text-white">90° Stub-Up Bend</h2>
-                <span id="bendSubtitle" class="text-xs text-zinc-400 font-medium">Measure from end</span>
+        <section class="bg-zinc-900 border border-zinc-800 rounded-xl p-2.5 shadow-xl space-y-2.5">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <h2 id="bendTitle" class="text-sm font-extrabold text-white">90° Stub-Up Bend</h2>
+                <span id="bendSubtitle" class="text-[10px] text-zinc-400 font-medium">Measure from end</span>
             </div>
 
-            <div id="inputsContainer" class="space-y-3.5"></div>
+            <div id="inputsContainer" class="space-y-2"></div>
+
+            <!-- Inline Input Error Banner -->
+            <div id="inputWarningBanner" class="hidden bg-red-500/15 border border-red-500/40 text-red-300 text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-start gap-1.5">
+                <span class="shrink-0">⚠️</span>
+                <span id="inputWarningText"></span>
+            </div>
 
             <!-- Quick Fraction Pad -->
-            <div id="fractionPad" class="pt-2 border-t border-zinc-800/80">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Add Fraction to Active Field</span>
-                    <span id="activeFieldLabel" class="text-[10px] font-semibold text-amber-400">Desired Stub Height</span>
+            <div id="fractionPad" class="pt-1.5 border-t border-zinc-800/80">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">Add Fraction to Active Field</span>
+                    <span id="activeFieldLabel" class="text-[9px] font-semibold text-amber-400">Desired Stub Height</span>
                 </div>
-                <div class="grid grid-cols-7 gap-1.5">
-                    <button type="button" onclick="addFraction(0.125)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+1/8</button>
-                    <button type="button" onclick="addFraction(0.25)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+1/4</button>
-                    <button type="button" onclick="addFraction(0.375)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+3/8</button>
-                    <button type="button" onclick="addFraction(0.5)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+1/2</button>
-                    <button type="button" onclick="addFraction(0.625)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+5/8</button>
-                    <button type="button" onclick="addFraction(0.75)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+3/4</button>
-                    <button type="button" onclick="addFraction(0.875)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-lg py-2 text-xs font-bold">+7/8</button>
+                <div class="grid grid-cols-7 gap-1">
+                    <button type="button" onclick="addFraction(0.125)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+1/8</button>
+                    <button type="button" onclick="addFraction(0.25)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+1/4</button>
+                    <button type="button" onclick="addFraction(0.375)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+3/8</button>
+                    <button type="button" onclick="addFraction(0.5)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+1/2</button>
+                    <button type="button" onclick="addFraction(0.625)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+5/8</button>
+                    <button type="button" onclick="addFraction(0.75)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+3/4</button>
+                    <button type="button" onclick="addFraction(0.875)" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 rounded-md py-1 text-[10px] font-bold">+7/8</button>
                 </div>
             </div>
         </section>
@@ -159,18 +164,15 @@
             <!-- Photo Calibration Bar (visible when a photo is loaded) -->
             <div id="photoToolsBar" class="hidden px-4 py-2 bg-zinc-900 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <div class="flex items-center gap-2">
-                    <button type="button" id="calibrateBtn" onclick="toggleCalibrateMode()" class="btn-press px-2.5 py-1 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-400 font-bold transition">
-                        📏 Scale to 1-Gang Box (2.75")
-                    </button>
-                    <span id="scaleStatusText" class="text-[10px] font-mono text-zinc-400">Auto-scale ready</span>
+                    <span id="scaleStatusText" class="text-[10px] font-mono text-zinc-400">Drag diagram to align</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[10px] text-zinc-500 font-bold">Size</span>
-                    <input type="range" id="scaleSlider" min="0.25" max="4" step="0.05" value="1" oninput="onScaleSliderChange(this.value)" class="w-16 accent-amber-500">
+                    <input type="range" id="scaleSlider" min="0.4" max="3" step="0.05" value="1" oninput="updateOverlayTransform()" class="w-16 accent-amber-500">
                     <span class="text-[10px] text-zinc-500 font-bold">Rotate</span>
                     <input type="range" id="rotateSlider" min="-180" max="180" value="0" oninput="updateOverlayTransform()" class="w-16 accent-amber-500">
                     <span class="text-[10px] text-zinc-500 font-bold">Fade</span>
-                    <input type="range" id="opacitySlider" min="0.2" max="1" step="0.05" value="0.9" oninput="updateOverlayTransform()" class="w-14 accent-amber-500">
+                    <input type="range" id="opacitySlider" min="0.2" max="1" step="0.05" value="0.95" oninput="updateOverlayTransform()" class="w-14 accent-amber-500">
                 </div>
             </div>
 
@@ -186,31 +188,38 @@
             </div>
 
             <!-- Diagram + Photo Overlay Stage -->
-            <div id="diagramStage" class="relative p-3 bg-zinc-950 flex items-center justify-center overflow-hidden min-h-[240px] touch-none">
+            <div id="diagramStage" class="relative p-3 sm:p-4 bg-zinc-950 flex items-center justify-center overflow-hidden min-h-[420px] sm:min-h-[500px] touch-none">
                 <img id="photoBg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-0"/>
-                <!-- Calibration drawing SVG -->
-                <svg id="calibSvg" class="hidden absolute inset-0 w-full h-full z-20 cursor-crosshair"></svg>
                 <!-- Conduit diagram SVG -->
-                <svg id="bendDiagram" viewBox="0 0 420 260" class="relative z-10 w-full h-auto max-h-64 select-none cursor-grab active:cursor-grabbing overflow-visible" xmlns="http://www.w3.org/2000/svg"></svg>
+                <svg id="bendDiagram" viewBox="0 0 420 260" class="relative z-10 w-full h-auto max-h-[420px] sm:max-h-[500px] select-none cursor-grab active:cursor-grabbing overflow-visible" xmlns="http://www.w3.org/2000/svg"></svg>
             </div>
         </section>
 
         <!-- 5. Results & Step-by-Step Card -->
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 shadow-xl space-y-4">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
-                <h2 class="text-base font-extrabold text-white">Calculated Marks</h2>
-                <button type="button" onclick="copyResults()" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-400 px-3 py-1 rounded-lg text-xs font-bold transition">Copy Specs</button>
+        <section class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 shadow-xl space-y-2.5">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <h2 class="text-sm font-extrabold text-white">Calculated Marks</h2>
+                <button type="button" onclick="copyResults()" class="btn-press bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-400 px-2.5 py-1 rounded-md text-[10px] font-bold transition">Copy Specs</button>
             </div>
 
-            <div id="warningBanner" class="hidden bg-red-500/15 border border-red-500/40 text-red-300 text-xs font-bold px-3 py-2.5 rounded-xl">
+            <div id="warningBanner" class="hidden bg-red-500/15 border border-red-500/40 text-red-300 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
                 <span id="warningText"></span>
             </div>
 
-            <div id="resultsGrid" class="grid grid-cols-2 gap-2.5"></div>
+            <!-- Bending Sequence & Direction Quick Guide -->
+            <div class="bg-zinc-950 border border-amber-500/30 rounded-lg p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Bending Order &amp; Direction</span>
+                    <span class="text-[9px] font-bold text-zinc-500">Do in this order</span>
+                </div>
+                <div id="bendSequenceGrid" class="flex flex-wrap gap-1.5"></div>
+            </div>
 
-            <div class="pt-2 border-t border-zinc-800/80">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Step-by-Step Bending Guide</h3>
-                <ol id="stepsList" class="space-y-2"></ol>
+            <div id="resultsGrid" class="grid grid-cols-2 gap-1.5"></div>
+
+            <div class="pt-1.5 border-t border-zinc-800/80">
+                <h3 class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Step-by-Step Bending Guide</h3>
+                <ol id="stepsList" class="space-y-1.5"></ol>
             </div>
         </section>
 
@@ -271,9 +280,9 @@
         // DATA & CONSTANTS
         // ============================================================
         const PIPE_SPECS = {
-            '0.5':  { label: '1/2" EMT', deduct: 5, gain: 2.625, gainStr: '2 5/8"' },
-            '0.75': { label: '3/4" EMT', deduct: 6, gain: 3.25,  gainStr: '3 1/4"' },
-            '1':    { label: '1" EMT',   deduct: 8, gain: 4.25,  gainStr: '4 1/4"' }
+            '0.5':  { label: '1/2" EMT', deduct: 5, gain: 2.625, gainStr: '2 5/8"', minSpacing: 3.5 },
+            '0.75': { label: '3/4" EMT', deduct: 6, gain: 3.25,  gainStr: '3 1/4"', minSpacing: 4.5 },
+            '1':    { label: '1" EMT',   deduct: 8, gain: 4.25,  gainStr: '4 1/4"', minSpacing: 5.5 }
         };
 
         const BEND_CONSTANTS = {
@@ -290,65 +299,91 @@
             displayMode: 'frac',
             showWPBox: true,
             wpBoxSide: 'right',
+            wpBoxFlip: false,
             activeInputId: 'stubHeight',
+            hasPhoto: false,
+            offsetCount: 1,
+            comboOffsetCount: 1,
+            drag: { x: 0, y: 0, active: false, startX: 0, startY: 0 },
             inputs: {
-                pipeLength: 120,
-                stubHeight: 24,
+                stubHeight: 12,
+                conduitLen: 120,
+                // Offsets
                 offsetHeight: 4,
                 offsetAngle: '30',
-                offsetDist: 12,
-                s3Height: 3,
+                offsetDistToObst: 24,
+                offsetGap1: 12,
+                offsetHeight2: 3,
+                offsetAngle2: '30',
+                offsetGap2: 12,
+                offsetHeight3: 3,
+                offsetAngle3: '30',
+                // 90 + Offset
+                stubOffHeight: 14,
+                stubOffRun: 18,
+                stubOffRise: 4,
+                stubOffAngle: '30',
+                stubOffGap: 10,
+                stubOffRise2: 3,
+                stubOffAngle2: '30',
+                // 3-pt saddle
+                s3Height: 4,
+                s3Center: 24,
                 s3Angle: '45',
-                s3CenterDist: 20,
+                // 4-pt saddle
                 s4Height: 4,
+                s4DistStart: 20,
                 s4Width: 10,
                 s4Angle: '30',
-                s4StartDist: 18,
-                b2bDist: 36
-            }
+                // Back-to-back 90
+                b2bDist: 28,
+                b2bStub1: 12
+            },
+            copySummary: ''
         };
-
-        let lastCopySummary = '';
 
         // ============================================================
         // FORMATTING HELPERS
         // ============================================================
         function gcd(a, b) {
-            return b === 0 ? a : gcd(b, a % b);
+            return b ? gcd(b, a % b) : a;
         }
 
-        function toFraction16(val) {
+        function formatMeas(val) {
+            if (isNaN(val)) return '—';
             const sign = val < 0 ? '-' : '';
             const abs = Math.abs(val);
-            const whole = Math.floor(abs);
-            let num = Math.round((abs - whole) * 16);
-            if (num === 16) return `${sign}${whole + 1}"`;
-            if (num === 0) return `${sign}${whole}"`;
-            const d = gcd(num, 16);
-            const f = `${num / d}/${16 / d}`;
-            return whole > 0 ? `${sign}${whole} ${f}"` : `${sign}${f}"`;
+            if (state.displayMode === 'dec') {
+                return `${sign}${abs.toFixed(2)}"`;
+            }
+            const sixteenths = Math.round(abs * 16);
+            const whole = Math.floor(sixteenths / 16);
+            const rem = sixteenths % 16;
+            if (rem === 0) return `${sign}${whole}"`;
+            const d = gcd(rem, 16);
+            const num = rem / d;
+            const den = 16 / d;
+            return whole > 0 ? `${sign}${whole} ${num}/${den}"` : `${sign}${num}/${den}"`;
         }
 
-        function fmt(val) {
-            if (isNaN(val)) return '0"';
-            if (state.displayMode === 'dec') return `${val.toFixed(2)}"`;
-            return toFraction16(val);
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2200);
         }
 
         // ============================================================
-        // UI TOGGLES & SETTERS
+        // UI CONTROLS
         // ============================================================
         function toggleDisplayMode() {
             state.displayMode = state.displayMode === 'frac' ? 'dec' : 'frac';
-            const fracEl = document.getElementById('unitLabelFrac');
-            const decEl = document.getElementById('unitLabelDec');
-            if (state.displayMode === 'frac') {
-                fracEl.className = 'text-amber-400';
-                decEl.className = 'text-zinc-400';
-            } else {
-                fracEl.className = 'text-zinc-400';
-                decEl.className = 'text-amber-400';
-            }
+            document.getElementById('unitLabelFrac').className = state.displayMode === 'frac' ? 'text-amber-400' : 'text-zinc-400';
+            document.getElementById('unitLabelDec').className = state.displayMode === 'dec' ? 'text-amber-400' : 'text-zinc-400';
             calculateAndRender();
         }
 
@@ -358,705 +393,133 @@
             document.getElementById('pipeMetaBadge').textContent = `Deduct: ${spec.deduct}" | Gain: ${spec.gainStr}`;
             ['0.5', '0.75', '1'].forEach(s => {
                 const btn = document.getElementById(`pipe-${s}`);
-                if (s === size) {
-                    btn.className = 'btn-press pipe-btn py-3.5 px-2 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-amber-400 font-extrabold text-center transition flex flex-col items-center justify-center shadow-lg shadow-amber-500/10';
-                } else {
-                    btn.className = 'btn-press pipe-btn py-3.5 px-2 rounded-xl border-2 border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 font-extrabold text-center transition flex flex-col items-center justify-center';
-                }
+                const active = s === size;
+                btn.className = `btn-press pipe-btn py-2 px-2 rounded-lg border-2 font-extrabold text-center transition flex flex-col items-center justify-center ${
+                    active
+                        ? 'border-amber-500 bg-amber-500/15 text-amber-400'
+                        : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700'
+                }`;
             });
             calculateAndRender();
         }
 
         function setBendType(type) {
             state.bendType = type;
-            ['stub90', 'offset', 'saddle3', 'saddle4', 'back2back'].forEach(t => {
+            ['stub90', 'offset', 'stubOffset', 'saddle3', 'saddle4', 'back2back'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
-                if (t === type) {
-                    btn.className = 'btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-500 text-zinc-950 font-extrabold text-sm transition whitespace-nowrap shadow-md shadow-amber-500/20';
-                } else {
-                    btn.className = 'btn-press bend-tab shrink-0 px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 font-bold text-sm transition whitespace-nowrap';
-                }
+                const active = t === type;
+                btn.className = `btn-press bend-tab shrink-0 px-3 py-1.5 rounded-lg border font-bold text-xs transition whitespace-nowrap ${
+                    active
+                        ? 'border-amber-500 bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/20'
+                        : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700'
+                }`;
             });
             renderInputs();
             calculateAndRender();
         }
 
-        function setActiveInput(id, label) {
-            state.activeInputId = id;
-            const lbl = document.getElementById('activeFieldLabel');
-            if (lbl) lbl.textContent = label;
+        function toggleWeatherproofBox() {
+            state.showWPBox = !state.showWPBox;
+            const btn = document.getElementById('wpBoxToggle');
+            const bar = document.getElementById('wpBoxSideBar');
+            if (state.showWPBox) {
+                btn.textContent = '1-Gang WP Box: ON';
+                btn.className = 'btn-press text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-500/50 bg-emerald-500/15 text-emerald-400 transition';
+                bar.classList.remove('hidden');
+            } else {
+                btn.textContent = '1-Gang WP Box: OFF';
+                btn.className = 'btn-press text-[10px] font-bold px-2 py-0.5 rounded-md border border-zinc-700 bg-zinc-800 text-zinc-400 transition';
+                bar.classList.add('hidden');
+            }
+            calculateAndRender();
         }
 
-        function onFieldInput(id, val) {
+        function setWPBoxSide(side) {
+            if (state.wpBoxSide === side) {
+                state.wpBoxFlip = !state.wpBoxFlip;
+            } else {
+                state.wpBoxSide = side;
+                state.wpBoxFlip = false;
+            }
+            const labels = { top: 'Top', bottom: 'Bottom', left: 'Left', right: 'Right' };
+            ['top', 'bottom', 'left', 'right'].forEach(s => {
+                const btn = document.getElementById(`wpSide-${s}`);
+                if (!btn) return;
+                const active = s === state.wpBoxSide;
+                btn.textContent = active && state.wpBoxFlip ? `${labels[s]} ⇄` : labels[s];
+                btn.className = `btn-press px-2.5 py-1 rounded-md border text-[10px] font-bold transition ${
+                    active
+                        ? 'border-emerald-500 bg-emerald-500/20 text-emerald-400'
+                        : 'border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500'
+                }`;
+            });
+            calculateAndRender();
+        }
+
+        function setOffsetCount(n) {
+            state.offsetCount = n;
+            renderInputs();
+            calculateAndRender();
+        }
+
+        function setComboOffsetCount(n) {
+            state.comboOffsetCount = n;
+            renderInputs();
+            calculateAndRender();
+        }
+
+        function setActiveField(id, label) {
+            state.activeInputId = id;
+            const el = document.getElementById('activeFieldLabel');
+            if (el) el.textContent = label;
+        }
+
+        function addFraction(amt) {
+            const id = state.activeInputId;
+            if (!id || !(id in state.inputs)) return;
+            state.inputs[id] = Math.round(((parseFloat(state.inputs[id]) || 0) + amt) * 16) / 16;
+            const inputEl = document.getElementById(`inp-${id}`);
+            if (inputEl) inputEl.value = state.inputs[id];
+            calculateAndRender();
+        }
+
+        function onInputChange(id, val) {
             state.inputs[id] = parseFloat(val) || 0;
             calculateAndRender();
         }
 
-        function setPipeLengthPreset(inches) {
-            state.inputs.pipeLength = inches;
-            const el = document.getElementById('input-pipeLength');
-            if (el) el.value = inches;
-            calculateAndRender();
-        }
-
-        function addFraction(frac) {
-            const id = state.activeInputId;
-            if (!id) return;
-            const current = parseFloat(state.inputs[id]) || 0;
-            const updated = Math.round((current + frac) * 1000) / 1000;
-            state.inputs[id] = updated;
-            const el = document.getElementById(`input-${id}`);
-            if (el) el.value = updated;
-            calculateAndRender();
-        }
-
-        function setAngle(key, angleVal) {
-            state.inputs[key] = angleVal;
-            renderInputs();
+        function onAngleChange(id, val) {
+            state.inputs[id] = val;
             calculateAndRender();
         }
 
         function toggleRefChart() {
             const body = document.getElementById('refChartBody');
             const chev = document.getElementById('refChevron');
-            const isHidden = body.classList.contains('hidden');
-            body.classList.toggle('hidden', !isHidden);
-            chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            body.classList.toggle('hidden');
+            chev.classList.toggle('rotate-180');
         }
 
-        function toggleWeatherproofBox() {
-            state.showWPBox = !state.showWPBox;
-            const btn = document.getElementById('wpBoxToggle');
-            const sideBar = document.getElementById('wpBoxSideBar');
-            if (btn) {
-                if (state.showWPBox) {
-                    btn.textContent = '1-Gang WP Box: ON';
-                    btn.className = 'btn-press text-[10px] font-bold px-2 py-0.5 rounded-md border border-emerald-500/50 bg-emerald-500/15 text-emerald-400 transition';
-                    if (sideBar) sideBar.classList.remove('hidden');
-                } else {
-                    btn.textContent = '1-Gang WP Box: OFF';
-                    btn.className = 'btn-press text-[10px] font-bold px-2 py-0.5 rounded-md border border-zinc-700 bg-zinc-900 text-zinc-400 transition';
-                    if (sideBar) sideBar.classList.add('hidden');
-                }
-            }
-            calculateAndRender();
-        }
-
-        function setWPBoxSide(side) {
-            state.wpBoxSide = side;
-            ['top', 'bottom', 'left', 'right'].forEach(s => {
-                const btn = document.getElementById(`wpSide-${s}`);
-                if (!btn) return;
-                if (s === side) {
-                    btn.className = 'btn-press px-2.5 py-1 rounded-md border border-emerald-500 bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold transition';
-                } else {
-                    btn.className = 'btn-press px-2.5 py-1 rounded-md border border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500 text-[10px] font-bold transition';
-                }
-            });
-            calculateAndRender();
-        }
-
-        function applyBoxOffsetPreset(inches) {
-            state.inputs.offsetHeight = inches;
-            const el = document.getElementById('input-offsetHeight');
-            if (el) el.value = inches;
-            calculateAndRender();
-        }
-
-        // ============================================================
-        // INPUT RENDERERS
-        // ============================================================
-        function createNumberInput(id, label, hint, value) {
-            return `
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label for="input-${id}" class="text-xs font-bold text-zinc-300">${label}</label>
-                        <span class="text-[10px] font-medium text-zinc-500">${hint}</span>
-                    </div>
-                    <div class="relative flex items-center">
-                        <input
-                            id="input-${id}"
-                            type="number"
-                            step="any"
-                            inputmode="decimal"
-                            value="${value}"
-                            onfocus="setActiveInput('${id}', '${label}')"
-                            oninput="onFieldInput('${id}', this.value)"
-                            class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl px-3.5 py-3 text-lg font-mono font-bold text-white outline-none transition"
-                        />
-                        <span class="absolute right-3.5 text-sm font-mono font-bold text-zinc-500 pointer-events-none">in</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        function createPipeLengthInput() {
-            return createNumberInput('pipeLength', 'Total Pipe Length', 'Stick length', state.inputs.pipeLength) + `
-                <div class="flex items-center gap-1.5 -mt-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Stick:</span>
-                    <button type="button" onclick="setPipeLengthPreset(120)" class="btn-press px-2.5 py-1 rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-300 text-[10px] font-bold hover:border-amber-500/60 transition">10' (120")</button>
-                    <button type="button" onclick="setPipeLengthPreset(60)" class="btn-press px-2.5 py-1 rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-300 text-[10px] font-bold hover:border-amber-500/60 transition">5' (60")</button>
-                    <button type="button" onclick="setPipeLengthPreset(36)" class="btn-press px-2.5 py-1 rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-300 text-[10px] font-bold hover:border-amber-500/60 transition">3' (36")</button>
-                </div>
-            `;
-        }
-
-        function createAnglePills(key, options, label) {
-            const buttons = options.map(opt => {
-                const active = state.inputs[key] === opt.value;
-                return `<button type="button" onclick="setAngle('${key}', '${opt.value}')" class="btn-press flex-1 py-2.5 rounded-xl border text-xs font-extrabold transition ${
-                    active
-                        ? 'border-amber-500 bg-amber-500/20 text-amber-400'
-                        : 'border-zinc-700 bg-zinc-950 text-zinc-400 hover:border-zinc-500'
-                }">${opt.label}</button>`;
-            }).join('');
-            return `
-                <div>
-                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">${label}</label>
-                    <div class="flex gap-1.5">${buttons}</div>
-                </div>
-            `;
-        }
-
-        function renderInputs() {
-            const container = document.getElementById('inputsContainer');
-            const title = document.getElementById('bendTitle');
-            const subtitle = document.getElementById('bendSubtitle');
-
-            switch (state.bendType) {
-                case 'stub90':
-                    title.textContent = '90° Stub-Up Bend';
-                    subtitle.textContent = 'Measure from end';
-                    setActiveInput('stubHeight', 'Desired Stub Height');
-                    container.innerHTML =
-                        createNumberInput('stubHeight', 'Desired Stub Height', 'Outside vertical leg', state.inputs.stubHeight) +
-                        createPipeLengthInput();
-                    break;
-
-                case 'offset':
-                    title.textContent = 'Offset Bend (2 Bends)';
-                    subtitle.textContent = 'Box or obstacle clearance';
-                    setActiveInput('offsetHeight', 'Offset Height (Rise)');
-                    container.innerHTML =
-                        createNumberInput('offsetHeight', 'Offset Height (Rise)', 'Height to jump over', state.inputs.offsetHeight) +
-                        `<div class="flex items-center gap-1.5 -mt-1.5">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Box Hub:</span>
-                            <button type="button" onclick="applyBoxOffsetPreset(1.0)" class="btn-press px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold hover:bg-emerald-500/20 transition">1-Gang Hub (1")</button>
-                            <button type="button" onclick="applyBoxOffsetPreset(1.25)" class="btn-press px-2.5 py-1 rounded-lg border border-zinc-700 bg-zinc-950 text-zinc-400 text-[10px] font-bold hover:border-zinc-500 transition">1-Gang + Strut (1 1/4")</button>
-                        </div>` +
-                        createAnglePills('offsetAngle', [
-                            { value: '10', label: '10°' },
-                            { value: '22.5', label: '22.5°' },
-                            { value: '30', label: '30°' },
-                            { value: '45', label: '45°' },
-                            { value: '60', label: '60°' }
-                        ], 'Bend Angle') +
-                        createNumberInput('offsetDist', 'Distance to Obstacle (Optional)', 'From end of pipe', state.inputs.offsetDist) +
-                        createPipeLengthInput();
-                    break;
-
-                case 'saddle3':
-                    title.textContent = '3-Point Saddle';
-                    subtitle.textContent = 'Jump over round pipe';
-                    setActiveInput('s3Height', 'Obstacle Height');
-                    container.innerHTML =
-                        createNumberInput('s3Height', 'Obstacle Height', 'Clearance height', state.inputs.s3Height) +
-                        createAnglePills('s3Angle', [
-                            { value: '45', label: '45° (22.5°/45°/22.5°)' },
-                            { value: '60', label: '60° (30°/60°/30°)' }
-                        ], 'Center Bend Angle') +
-                        createNumberInput('s3CenterDist', 'Distance to Center', 'End to center of pipe', state.inputs.s3CenterDist) +
-                        createPipeLengthInput();
-                    break;
-
-                case 'saddle4':
-                    title.textContent = '4-Point Saddle';
-                    subtitle.textContent = 'Jump over wide obstacle';
-                    setActiveInput('s4Height', 'Obstacle Height');
-                    container.innerHTML =
-                        createNumberInput('s4Height', 'Obstacle Height', 'Clearance height', state.inputs.s4Height) +
-                        createNumberInput('s4Width', 'Obstacle Width', 'Flat top span', state.inputs.s4Width) +
-                        createAnglePills('s4Angle', [
-                            { value: '22.5', label: '22.5°' },
-                            { value: '30', label: '30°' },
-                            { value: '45', label: '45°' }
-                        ], 'Bend Angle') +
-                        createNumberInput('s4StartDist', 'Distance to Obstacle Front', 'From end of pipe', state.inputs.s4StartDist) +
-                        createPipeLengthInput();
-                    break;
-
-                case 'back2back':
-                    title.textContent = 'Back-to-Back 90°';
-                    subtitle.textContent = 'U-bend using Star mark';
-                    setActiveInput('b2bDist', 'Distance Between Backs');
-                    container.innerHTML =
-                        createNumberInput('b2bDist', 'Distance Between Backs', 'Outside to outside', state.inputs.b2bDist) +
-                        createPipeLengthInput();
-                    break;
-            }
-        }
-
-        // ============================================================
-        // RESULT CARD & STEP HELPERS
-        // ============================================================
-        function renderMetricCard(label, value, color, subtext) {
-            const palette = {
-                amber: 'border-amber-500/40 bg-amber-500/10 text-amber-400',
-                sky: 'border-sky-500/40 bg-sky-500/10 text-sky-400',
-                emerald: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
-                zinc: 'border-zinc-700 bg-zinc-950 text-white'
-            };
-            return `
-                <div class="border rounded-xl p-3 ${palette[color] || palette.zinc}">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${label}</div>
-                    <div class="text-xl font-mono font-black mt-0.5 leading-tight">${value}</div>
-                    ${subtext ? `<div class="text-[10px] font-medium text-zinc-400 mt-0.5">${subtext}</div>` : ''}
-                </div>
-            `;
-        }
-
-        function renderStep(num, html, badge) {
-            return `
-                <li class="flex gap-3 bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                    <div class="w-6 h-6 shrink-0 rounded-full bg-zinc-800 text-amber-400 font-extrabold text-xs flex items-center justify-center mt-0.5">${num}</div>
-                    <div class="flex-1 text-xs text-zinc-300 leading-relaxed">
-                        <p>${html}</p>
-                        ${badge ? `<span class="inline-block mt-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-800 text-amber-400">${badge}</span>` : ''}
-                    </div>
-                </li>
-            `;
-        }
-
-        // ============================================================
-        // DYNAMIC SVG DIAGRAM RENDERER
-        // ============================================================
-        function getTruePipeOD(pipeSize) {
-            if (pipeSize === '1') return 1.163;
-            if (pipeSize === '0.75') return 0.922;
-            return 0.706; // 1/2" EMT OD
-        }
-
-        function renderWPBoxSvg(x, y, pxPerIn) {
-            if (!state.showWPBox) return '';
-            const bw = 2.75 * pxPerIn;
-            const bh = 4.5 * pxPerIn;
-            const side = state.wpBoxSide || 'right';
-
-            // Keep the box centered at (210, 130) so all 4 pipe directions fit
-            const bx = 210 - bw / 2;
-            const by = 130 - bh / 2;
-            const cx = 210;
-
-            let hubX = bx + bw;
-            let hubY = 130;
-            let sideLabel = 'Pipe: Right';
-            if (side === 'left') {
-                hubX = bx;
-                hubY = 130;
-                sideLabel = 'Pipe: Left';
-            } else if (side === 'top') {
-                hubX = cx;
-                hubY = by;
-                sideLabel = 'Pipe: Top';
-            } else if (side === 'bottom') {
-                hubX = cx;
-                hubY = by + bh;
-                sideLabel = 'Pipe: Bottom';
-            }
-
-            return `
-                <g>
-                    <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#3f3f46" fill-opacity="0.35" stroke="#10b981" stroke-width="2"/>
-                    <rect x="${bx + 3}" y="${by + 3}" width="${bw - 6}" height="${bh - 6}" rx="2" fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
-                    <circle cx="${hubX}" cy="${hubY}" r="4" fill="#10b981" stroke="#09090b" stroke-width="1.5"/>
-                    <text x="${cx}" y="${by - 6}" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">${sideLabel}</text>
-                    <text x="${cx}" y="${by + bh + 11}" fill="#71717a" font-size="8" font-weight="bold" text-anchor="middle">2.75"×4.5"</text>
-                </g>
-            `;
-        }
-
-        function getPipeTransform(anchorX, anchorY, pxPerIn) {
-            if (!state.showWPBox) return '';
-            const bw = 2.75 * pxPerIn;
-            const bh = 4.5 * pxPerIn;
-            const bx = 210 - bw / 2;
-            const by = 130 - bh / 2;
-            const side = state.wpBoxSide || 'right';
-
-            let hubX = bx + bw;
-            let hubY = 130;
-            let deg = 0;
-            if (side === 'left') {
-                hubX = bx;
-                hubY = 130;
-                deg = 180;
-            } else if (side === 'top') {
-                hubX = 210;
-                hubY = by;
-                deg = -90;
-            } else if (side === 'bottom') {
-                hubX = 210;
-                hubY = by + bh;
-                deg = 90;
-            }
-            // Keep 1:1 true scale between the 1-gang box and the pipe
-            return `translate(${hubX}, ${hubY}) rotate(${deg}) translate(${-anchorX}, ${-anchorY})`;
-        }
-
-        function drawSvgDiagram(spec) {
-            const svg = document.getElementById('bendDiagram');
-            if (!svg) return;
-            const pipeStroke = '#e4e4e7';
-            const innerStroke = '#71717a';
-            const TRUE_PX = 10; // 10 SVG units = 1 inch for both box and pipe
-            const pipeW = getTruePipeOD(state.pipeSize) * TRUE_PX;
-
-            if (state.bendType === 'stub90') {
-                const h = Math.max(6, state.inputs.stubHeight || 18);
-                const mark = Math.max(0, h - spec.deduct);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                // Use true scale when WP box is ON so stub height matches the 2.75" box
-                const stubPx = state.showWPBox ? h * TRUE_PX : Math.min(135, Math.max(55, h * 3.5));
-                const runPx = state.showWPBox ? Math.max(40, Math.min(220, mark * TRUE_PX)) : 175;
-                const startX = 55;
-                const yBase = 180;
-                const cornerX = startX + runPx;
-                const topY = yBase - stubPx;
-                const bendR = Math.min(25, Math.max(8, pipeW * 2.2));
-                const pipeTf = getPipeTransform(startX, yBase, TRUE_PX);
-
-                svg.innerHTML = `
-                    ${renderWPBoxSvg(startX, yBase, TRUE_PX)}
-                    <g transform="${pipeTf}">
-                        <path d="M ${startX} ${yBase} L ${cornerX - bendR} ${yBase} Q ${cornerX} ${yBase} ${cornerX} ${yBase - bendR} L ${cornerX} ${topY}" fill="none" stroke="${pipeStroke}" stroke-width="${pipeW}" stroke-linecap="round"/>
-                        <path d="M ${startX} ${yBase} L ${cornerX - bendR} ${yBase} Q ${cornerX} ${yBase} ${cornerX} ${yBase - bendR} L ${cornerX} ${topY}" fill="none" stroke="${innerStroke}" stroke-width="1.5" stroke-dasharray="6,6"/>
-                        <line x1="${cornerX - spec.deduct * (state.showWPBox ? TRUE_PX : 5)}" y1="${yBase - 12}" x2="${cornerX - spec.deduct * (state.showWPBox ? TRUE_PX : 5)}" y2="${yBase + 12}" stroke="#f59e0b" stroke-width="2.5"/>
-                        <text x="${cornerX - spec.deduct * (state.showWPBox ? TRUE_PX : 5)}" y="${yBase - 16}" fill="#f59e0b" font-size="11" font-weight="900" text-anchor="middle">▲</text>
-                        <text x="${cornerX - spec.deduct * (state.showWPBox ? TRUE_PX : 5)}" y="${yBase + 24}" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Mark: ${fmt(mark)}</text>
-                        <line x1="${cornerX + 18}" y1="${yBase}" x2="${cornerX + 18}" y2="${topY}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="${cornerX + 26}" y="${(yBase + topY) / 2}" fill="#38bdf8" font-size="10" font-weight="bold" dominant-baseline="middle">Stub: ${fmt(h)}</text>
-                    </g>
-                    ${pipeLen > 0 ? `<text x="210" y="18" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Total Stick: ${fmt(pipeLen)}</text>` : ''}
-                `;
-            } else if (state.bendType === 'offset') {
-                const h = Math.max(1, state.inputs.offsetHeight || 4);
-                const ang = parseFloat(state.inputs.offsetAngle || '30');
-                const obsDist = Math.max(0, state.inputs.offsetDist || 0);
-                // True scale when WP box is ON so offset height & travel match the 2.75" box
-                const risePx = state.showWPBox ? h * TRUE_PX : Math.min(95, Math.max(35, h * 9));
-                const runPx = state.showWPBox
-                    ? Math.max(12, risePx / Math.tan((ang * Math.PI) / 180))
-                    : Math.min(130, Math.max(45, risePx / Math.tan((ang * Math.PI) / 180)));
-                const startX = 35;
-                const leadPx = state.showWPBox ? Math.max(20, Math.min(180, obsDist * TRUE_PX)) : 85;
-                const x1 = startX + leadPx;
-                const x2 = x1 + runPx;
-                const tailX = x2 + (state.showWPBox ? 80 : 120);
-                const yBottom = 165;
-                const yTop = yBottom - risePx;
-                const pipeTf = getPipeTransform(startX, yBottom, TRUE_PX);
-
-                svg.innerHTML = `
-                    ${renderWPBoxSvg(startX, yBottom, TRUE_PX)}
-                    <g transform="${pipeTf}">
-                        <path d="M ${startX} ${yBottom} L ${x1} ${yBottom} L ${x2} ${yTop} L ${tailX} ${yTop}" fill="none" stroke="${pipeStroke}" stroke-width="${pipeW}" stroke-linecap="round" stroke-linejoin="round"/>
-                        <line x1="${x1}" y1="${yBottom - 12}" x2="${x1}" y2="${yBottom + 12}" stroke="#f59e0b" stroke-width="2.5"/>
-                        <text x="${x1}" y="${yBottom + 24}" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">▲ M1 (${ang}°)</text>
-                        <line x1="${x2}" y1="${yTop - 12}" x2="${x2}" y2="${yTop + 12}" stroke="#f59e0b" stroke-width="2.5"/>
-                        <text x="${x2}" y="${yTop - 16}" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">▲ M2 (${ang}°)</text>
-                        <line x1="${tailX - 10}" y1="${yBottom}" x2="${tailX - 10}" y2="${yTop}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="${tailX - 16}" y="${(yBottom + yTop) / 2}" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="end">Rise: ${fmt(h)}</text>
-                    </g>
-                `;
-            } else if (state.bendType === 'saddle3') {
-                const h = Math.max(1, state.inputs.s3Height || 3);
-                const risePx = Math.min(85, Math.max(40, h * 11));
-                const yBase = 165;
-                const yPeak = yBase - risePx;
-                const obsR = Math.min(26, Math.max(14, risePx * 0.38));
-
-                svg.innerHTML = `
-                    <circle cx="210" cy="${yBase - obsR + 6}" r="${obsR}" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-                    <path d="M 30 ${yBase} L 125 ${yBase} L 210 ${yPeak} L 295 ${yBase} L 390 ${yBase}" fill="none" stroke="${pipeStroke}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-                    <text x="125" y="${yBase + 28}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M1</text>
-                    <text x="210" y="${yPeak - 18}" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">◆ Center (${state.inputs.s3Angle}°)</text>
-                    <text x="295" y="${yBase + 28}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M3</text>
-                    <text x="210" y="${yBase + 46}" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Height: ${fmt(h)}</text>
-                `;
-            } else if (state.bendType === 'saddle4') {
-                const h = Math.max(1, state.inputs.s4Height || 4);
-                const w = Math.max(2, state.inputs.s4Width || 10);
-                const risePx = Math.min(85, Math.max(38, h * 10));
-                const wPx = Math.min(130, Math.max(55, w * 5));
-                const x2 = 210 - wPx / 2;
-                const x3 = 210 + wPx / 2;
-                const x1 = x2 - 55;
-                const x4 = x3 + 55;
-                const yBase = 165;
-                const yTop = yBase - risePx;
-
-                svg.innerHTML = `
-                    <rect x="${x2 + 6}" y="${yTop + 12}" width="${wPx - 12}" height="${risePx - 6}" rx="4" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-                    <path d="M 25 ${yBase} L ${x1} ${yBase} L ${x2} ${yTop} L ${x3} ${yTop} L ${x4} ${yBase} L 395 ${yBase}" fill="none" stroke="${pipeStroke}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-                    <text x="${x1}" y="${yBase + 28}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M1</text>
-                    <text x="${x2}" y="${yTop - 16}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M2</text>
-                    <text x="${x3}" y="${yTop - 16}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M3</text>
-                    <text x="${x4}" y="${yBase + 28}" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">▲ M4</text>
-                    <text x="210" y="${yTop + risePx / 2 + 6}" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">${fmt(w)} W</text>
-                `;
-            } else if (state.bendType === 'back2back') {
-                const dist = Math.max(10, state.inputs.b2bDist || 36);
-                const spanPx = Math.min(250, Math.max(110, dist * 4));
-                const x1 = 210 - spanPx / 2;
-                const x2 = 210 + spanPx / 2;
-
-                svg.innerHTML = `
-                    <path d="M ${x1} 55 L ${x1} 145 Q ${x1} 175 ${x1 + 30} 175 L ${x2 - 30} 175 Q ${x2} 175 ${x2} 145 L ${x2} 55" fill="none" stroke="${pipeStroke}" stroke-width="14" stroke-linecap="round"/>
-                    <text x="${x2 - 30}" y="198" fill="#38bdf8" font-size="13" font-weight="900" text-anchor="middle">★ Star</text>
-                    <line x1="${x1 - 7}" y1="115" x2="${x2 + 7}" y2="115" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
-                    <text x="210" y="104" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">Back-to-Back: ${fmt(dist)}</text>
-                `;
-            }
-        }
-
-        // ============================================================
-        // MAIN CALCULATION ENGINE
-        // ============================================================
-        function calculateAndRender() {
-            const spec = PIPE_SPECS[state.pipeSize];
-            const warningBanner = document.getElementById('warningBanner');
-            const warningText = document.getElementById('warningText');
-            const resultsGrid = document.getElementById('resultsGrid');
-            const stepsList = document.getElementById('stepsList');
-
-            if (warningBanner) warningBanner.classList.add('hidden');
-            let cards = '';
-            let steps = '';
-            let copySummary = `EMT Bend Pro — ${spec.label}\n`;
-
-            if (state.bendType === 'stub90') {
-                const h = Math.max(0, state.inputs.stubHeight);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                const mark = h - spec.deduct;
-                const remaining = pipeLen > 0 ? pipeLen - h + spec.gain : 0;
-
-                if (mark <= 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Stub height must be greater than the ${spec.deduct}" bender deduct for ${spec.label}.`;
-                } else if (pipeLen > 0 && remaining < 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Pipe length (${fmt(pipeLen)}) is too short for a ${fmt(h)} stub-up!`;
-                }
-
-                cards =
-                    renderMetricCard('Mark on Pipe', fmt(Math.max(0, mark)), 'amber', `Height − ${spec.deduct}" deduct`) +
-                    renderMetricCard('90° Deduct', `${spec.deduct}"`, 'zinc', `Approx. gain: ${spec.gainStr}`) +
-                    (pipeLen > 0
-                        ? renderMetricCard('Remaining Leg', fmt(Math.max(0, remaining)), remaining < 0 ? 'zinc' : 'emerald', `After ${fmt(h)} stub + ${spec.gainStr} gain`)
-                        : '');
-
-                steps =
-                    renderStep(1, `Measure <strong>${fmt(Math.max(0, mark))}</strong> from the end of the conduit and draw a clear mark all the way around.`, 'Tape Measure') +
-                    renderStep(2, `Place the bender <strong>ARROW (▲)</strong> directly on your mark. Hook facing toward the stub end.`, '▲ Arrow on Mark') +
-                    renderStep(3, `Bend smoothly using foot pressure until the pipe reaches 90° (check with a level).`, 'Verify 90°');
-
-                copySummary += `90° Stub-Up\nPipe Length: ${fmt(pipeLen)}\nDesired Height: ${fmt(h)}\nMark on Pipe: ${fmt(mark)}\nRemaining Leg: ${fmt(Math.max(0, remaining))}`;
-
-            } else if (state.bendType === 'offset') {
-                const h = Math.max(0, state.inputs.offsetHeight);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                const ang = state.inputs.offsetAngle;
-                const c = BEND_CONSTANTS[ang];
-                const distBetween = h * c.mult;
-                const shrink = h * c.shrink;
-                const obsDist = Math.max(0, state.inputs.offsetDist);
-                const mark1 = obsDist + shrink;
-                const mark2 = mark1 + distBetween;
-                const remaining = pipeLen > 0 ? pipeLen - mark2 : 0;
-
-                if (pipeLen > 0 && remaining < 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Pipe length (${fmt(pipeLen)}) is too short for Mark 2 at ${fmt(mark2)}!`;
-                }
-
-                cards =
-                    renderMetricCard('Distance Between Marks', fmt(distBetween), 'amber', `${c.mult} × ${h}" height`) +
-                    renderMetricCard('Total Shrinkage', fmt(shrink), 'sky', `${c.shrinkStr} per inch`) +
-                    (obsDist > 0
-                        ? renderMetricCard('Mark 1 (Add Shrink)', fmt(mark1), 'zinc', `${fmt(obsDist)} + ${fmt(shrink)} shrink`) +
-                          renderMetricCard('Mark 2', fmt(mark2), 'zinc', `Mark 1 + ${fmt(distBetween)}`)
-                        : '') +
-                    (pipeLen > 0
-                        ? renderMetricCard('Pipe After Mark 2', fmt(Math.max(0, remaining)), 'emerald', `From ${fmt(pipeLen)} stick`)
-                        : '');
-
-                steps =
-                    renderStep(1, obsDist > 0
-                        ? `Make <strong>Mark 1 at ${fmt(mark1)}</strong> from the end (${fmt(obsDist)} + ${fmt(shrink)} shrink).`
-                        : `Make <strong>Mark 1</strong> where you want your offset to begin.`, 'Mark 1') +
-                    renderStep(2, `Measure <strong>${fmt(distBetween)}</strong> from Mark 1 and make <strong>Mark 2</strong>${obsDist > 0 ? ` (at ${fmt(mark2)} from end)` : ''}.`, 'Mark 2') +
-                    renderStep(3, `Place bender <strong>ARROW (▲) on Mark 1</strong> and bend to <strong>${ang}°</strong>.`, '▲ Arrow on Mark 1') +
-                    renderStep(4, `Slide to <strong>Mark 2</strong>, flip conduit <strong>180°</strong>, align <strong>ARROW (▲) on Mark 2</strong>, and bend to <strong>${ang}°</strong>.`, 'Flip 180° • ▲ Arrow');
-
-                copySummary += `Offset (${ang}°)\nPipe Length: ${fmt(pipeLen)}\nHeight: ${fmt(h)}\nDistance Between Marks: ${fmt(distBetween)}\nShrinkage: ${fmt(shrink)}`;
-
-            } else if (state.bendType === 'saddle3') {
-                const h = Math.max(0, state.inputs.s3Height);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                const centerDist = Math.max(0, state.inputs.s3CenterDist);
-                const is45 = state.inputs.s3Angle === '45';
-                const centerAng = is45 ? '45°' : '60°';
-                const outerAng = is45 ? '22.5°' : '30°';
-                const outerMult = is45 ? 2.5 : 2.0;
-                const shrinkPerIn = is45 ? 0.1875 : 0.25;
-                const shrink = h * shrinkPerIn;
-                const outerSpacing = h * outerMult;
-                const centerMark = centerDist + shrink;
-                const mark1 = centerMark - outerSpacing;
-                const mark3 = centerMark + outerSpacing;
-                const remaining = pipeLen > 0 ? pipeLen - mark3 : 0;
-
-                if (pipeLen > 0 && remaining < 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Pipe length (${fmt(pipeLen)}) is too short for Mark 3 at ${fmt(mark3)}!`;
-                }
-
-                cards =
-                    renderMetricCard('Center Mark (Add Shrink)', fmt(centerMark), 'emerald', `${fmt(centerDist)} + ${fmt(shrink)} shrink`) +
-                    renderMetricCard('Outer Spacing', fmt(outerSpacing), 'amber', `${outerMult}" × ${h}" each side`) +
-                    renderMetricCard('Outer Mark 1', fmt(mark1), 'zinc', `Center − ${fmt(outerSpacing)}`) +
-                    renderMetricCard('Outer Mark 3', fmt(mark3), 'zinc', `Center + ${fmt(outerSpacing)}`) +
-                    (pipeLen > 0
-                        ? renderMetricCard('Pipe After Mark 3', fmt(Math.max(0, remaining)), 'sky', `From ${fmt(pipeLen)} stick`)
-                        : '');
-
-                steps =
-                    renderStep(1, `Make the <strong>CENTER MARK at ${fmt(centerMark)}</strong> (${fmt(centerDist)} + ${fmt(shrink)} shrink).`, 'Center Mark') +
-                    renderStep(2, `Measure <strong>${fmt(outerSpacing)}</strong> left and right for <strong>M1 (${fmt(mark1)})</strong> and <strong>M3 (${fmt(mark3)})</strong>.`, 'Outer Marks') +
-                    renderStep(3, `Place bender <strong>NOTCH (◆)</strong> on the Center Mark and bend to <strong>${centerAng}</strong>.`, '◆ Notch on Center') +
-                    renderStep(4, `Flip pipe <strong>180°</strong>, place <strong>ARROW (▲)</strong> on M1 and bend to <strong>${outerAng}</strong>. Repeat on M3.`, 'Flip 180° • ▲ Arrow');
-
-                copySummary += `3-Point Saddle (${centerAng}/${outerAng}/${outerAng})\nPipe Length: ${fmt(pipeLen)}\nM1: ${fmt(mark1)}\nCenter: ${fmt(centerMark)}\nM3: ${fmt(mark3)}`;
-
-            } else if (state.bendType === 'saddle4') {
-                const h = Math.max(0, state.inputs.s4Height);
-                const w = Math.max(0, state.inputs.s4Width);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                const startDist = Math.max(0, state.inputs.s4StartDist);
-                const ang = state.inputs.s4Angle;
-                const c = BEND_CONSTANTS[ang];
-                const distBetween = h * c.mult;
-                const shrink = h * c.shrink;
-                const m2 = startDist + shrink;
-                const m1 = m2 - distBetween;
-                const m3 = m2 + w;
-                const m4 = m3 + distBetween;
-                const remaining = pipeLen > 0 ? pipeLen - m4 : 0;
-
-                if (pipeLen > 0 && remaining < 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Pipe length (${fmt(pipeLen)}) is too short for Mark 4 at ${fmt(m4)}!`;
-                }
-
-                cards =
-                    renderMetricCard('Mark 1', fmt(m1), 'zinc', `M2 − ${fmt(distBetween)}`) +
-                    renderMetricCard('Mark 2 (Front)', fmt(m2), 'amber', `Start + ${fmt(shrink)} shrink`) +
-                    renderMetricCard('Mark 3 (Back)', fmt(m3), 'amber', `M2 + ${fmt(w)} width`) +
-                    renderMetricCard('Mark 4', fmt(m4), 'zinc', `M3 + ${fmt(distBetween)}`) +
-                    (pipeLen > 0
-                        ? renderMetricCard('Pipe After Mark 4', fmt(Math.max(0, remaining)), 'sky', `From ${fmt(pipeLen)} stick`)
-                        : '');
-
-                steps =
-                    renderStep(1, `Mark all 4 spots: <strong>M1: ${fmt(m1)}</strong>, <strong>M2: ${fmt(m2)}</strong>, <strong>M3: ${fmt(m3)}</strong>, <strong>M4: ${fmt(m4)}</strong>.`, '4 Marks') +
-                    renderStep(2, `Spacing between bends (M1-M2 and M3-M4) is <strong>${fmt(distBetween)}</strong> (${c.mult} × ${h}").`, 'Offset Spacing') +
-                    renderStep(3, `First offset: <strong>ARROW (▲) on M1</strong> to <strong>${ang}°</strong>, flip 180°, <strong>ARROW (▲) on M2</strong> to <strong>${ang}°</strong>.`, 'First Offset') +
-                    renderStep(4, `Flip 180° for second offset: <strong>ARROW (▲) on M3</strong> to <strong>${ang}°</strong>, flip 180°, <strong>ARROW (▲) on M4</strong> to <strong>${ang}°</strong>.`, 'Second Offset');
-
-                copySummary += `4-Point Saddle (${ang}°)\nPipe Length: ${fmt(pipeLen)}\nM1: ${fmt(m1)}, M2: ${fmt(m2)}, M3: ${fmt(m3)}, M4: ${fmt(m4)}`;
-
-            } else if (state.bendType === 'back2back') {
-                const dist = Math.max(0, state.inputs.b2bDist);
-                const pipeLen = Math.max(0, state.inputs.pipeLength || 0);
-                const remaining = pipeLen > 0 ? pipeLen - dist : 0;
-
-                if (pipeLen > 0 && remaining < 0) {
-                    warningBanner.classList.remove('hidden');
-                    warningText.textContent = `Pipe length (${fmt(pipeLen)}) is shorter than ${fmt(dist)}!`;
-                }
-
-                cards =
-                    renderMetricCard('Mark from Back of 1st 90°', fmt(dist), 'sky', 'No deduct needed!') +
-                    renderMetricCard('Bender Alignment', '★ STAR', 'amber', 'Facing back toward 1st 90°') +
-                    (pipeLen > 0
-                        ? renderMetricCard('Remaining After Mark', fmt(Math.max(0, remaining)), 'emerald', `From ${fmt(pipeLen)} stick`)
-                        : '');
-
-                steps =
-                    renderStep(1, `Hook your tape on the <strong>outside back</strong> of the first 90° bend.`, 'Measure from Back') +
-                    renderStep(2, `Measure out exactly <strong>${fmt(dist)}</strong> and mark the conduit.`, 'Mark Exact Distance') +
-                    renderStep(3, `Place bender <strong>STAR MARK (★)</strong> on your mark, hook pointing back toward the 1st 90°.`, '★ Star on Mark') +
-                    renderStep(4, `Keep the first 90° plumb and bend the second 90°.`, 'Bend to 90°');
-
-                copySummary += `Back-to-Back 90°\nPipe Length: ${fmt(pipeLen)}\nDistance Between Backs: ${fmt(dist)}`;
-            }
-
-            if (resultsGrid) resultsGrid.innerHTML = cards;
-            if (stepsList) stepsList.innerHTML = steps;
-            lastCopySummary = copySummary;
-            drawSvgDiagram(spec);
-        }
-
-        // ============================================================
-        // CLIPBOARD & TOAST
-        // ============================================================
         function copyResults() {
+            if (!state.copySummary) return;
             const ta = document.createElement('textarea');
-            ta.value = lastCopySummary;
+            ta.value = state.copySummary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
             document.body.appendChild(ta);
             ta.select();
             try {
                 document.execCommand('copy');
                 showToast('Copied to clipboard!');
             } catch (err) {
-                showToast('Could not copy specs');
+                showToast('Copy failed');
             }
             document.body.removeChild(ta);
         }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-            setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 2000);
-        }
-
         // ============================================================
-        // INITIALIZE APP
+        // PHOTO OVERLAY & DRAG
         // ============================================================
-        // PHOTO OVERLAY & AUTO-SCALE TO 1-GANG BOX (2.75")
-        // ============================================================
-        const overlayState = {
-            hasPhoto: false,
-            x: 0,
-            y: 0,
-            scale: 1,
-            rotate: 0,
-            opacity: 0.9,
-            calibrating: false,
-            dragging: false,
-            startX: 0,
-            startY: 0,
-            origX: 0,
-            origY: 0,
-            p1: null,
-            p2: null
-        };
-
         function handlePhotoUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
@@ -1067,18 +530,11 @@
                 img.classList.remove('hidden');
                 document.getElementById('clearPhotoBtn').classList.remove('hidden');
                 document.getElementById('photoToolsBar').classList.remove('hidden');
-                overlayState.hasPhoto = true;
-                overlayState.x = 0;
-                overlayState.y = 0;
-                overlayState.scale = 1;
-                overlayState.rotate = 0;
-                overlayState.opacity = 0.9;
-                document.getElementById('scaleSlider').value = 1;
-                document.getElementById('rotateSlider').value = 0;
-                document.getElementById('opacitySlider').value = 0.9;
-                document.getElementById('scaleStatusText').textContent = 'Drag pipe or adjust Size slider';
+                state.hasPhoto = true;
+                state.drag.x = 0;
+                state.drag.y = 0;
                 updateOverlayTransform();
-                showToast('Photo loaded! Adjust Size slider or draw to scale');
+                calculateAndRender();
             };
             reader.readAsDataURL(file);
         }
@@ -1090,146 +546,776 @@
             document.getElementById('clearPhotoBtn').classList.add('hidden');
             document.getElementById('photoToolsBar').classList.add('hidden');
             document.getElementById('photoInput').value = '';
-            overlayState.hasPhoto = false;
-            overlayState.calibrating = false;
-            overlayState.x = 0;
-            overlayState.y = 0;
-            overlayState.scale = 1;
-            overlayState.rotate = 0;
-            overlayState.opacity = 1;
+            state.hasPhoto = false;
+            state.drag.x = 0;
+            state.drag.y = 0;
             const svg = document.getElementById('bendDiagram');
-            if (svg) {
-                svg.style.transform = '';
-                svg.style.opacity = '1';
-            }
-            const calibSvg = document.getElementById('calibSvg');
-            if (calibSvg) {
-                calibSvg.classList.add('hidden');
-                calibSvg.innerHTML = '';
-            }
-        }
-
-        function onScaleSliderChange(val) {
-            if (!overlayState.hasPhoto) return;
-            overlayState.scale = parseFloat(val) || 1;
-            document.getElementById('scaleStatusText').textContent = `Size: ${Math.round(overlayState.scale * 100)}%`;
-            updateOverlayTransform();
+            svg.style.transform = '';
+            svg.style.opacity = '1';
+            calculateAndRender();
         }
 
         function updateOverlayTransform() {
-            if (!overlayState.hasPhoto) return;
-            overlayState.rotate = parseFloat(document.getElementById('rotateSlider').value) || 0;
-            overlayState.opacity = parseFloat(document.getElementById('opacitySlider').value) || 0.9;
+            if (!state.hasPhoto) return;
+            const scale = document.getElementById('scaleSlider').value || 1;
+            const rot = document.getElementById('rotateSlider').value || 0;
+            const op = document.getElementById('opacitySlider').value || 0.95;
             const svg = document.getElementById('bendDiagram');
-            svg.style.transform = `translate(${overlayState.x}px, ${overlayState.y}px) rotate(${overlayState.rotate}deg) scale(${overlayState.scale})`;
-            svg.style.opacity = String(overlayState.opacity);
+            svg.style.transform = `translate(${state.drag.x}px, ${state.drag.y}px) scale(${scale}) rotate(${rot}deg)`;
+            svg.style.opacity = op;
         }
 
-        function toggleCalibrateMode() {
-            overlayState.calibrating = !overlayState.calibrating;
-            const btn = document.getElementById('calibrateBtn');
-            const calibSvg = document.getElementById('calibSvg');
-            const status = document.getElementById('scaleStatusText');
-            if (overlayState.calibrating) {
-                btn.className = 'btn-press px-2.5 py-1 rounded-lg border border-amber-500 bg-amber-500 text-zinc-950 font-extrabold transition';
-                btn.textContent = 'Draw across 1-Gang Box...';
-                calibSvg.classList.remove('hidden');
-                status.textContent = 'Draw line across the 2.75" box width';
-            } else {
-                btn.className = 'btn-press px-2.5 py-1 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-400 font-bold transition';
-                btn.textContent = '📏 Scale to 1-Gang Box (2.75")';
-                calibSvg.classList.add('hidden');
-            }
-        }
-
-        function getStagePoint(evt) {
+        function initDragHandlers() {
             const stage = document.getElementById('diagramStage');
-            const rect = stage.getBoundingClientRect();
-            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top };
+            const start = (cx, cy) => {
+                if (!state.hasPhoto) return;
+                state.drag.active = true;
+                state.drag.startX = cx - state.drag.x;
+                state.drag.startY = cy - state.drag.y;
+            };
+            const move = (cx, cy) => {
+                if (!state.drag.active || !state.hasPhoto) return;
+                state.drag.x = cx - state.drag.startX;
+                state.drag.y = cy - state.drag.startY;
+                updateOverlayTransform();
+            };
+            const end = () => { state.drag.active = false; };
+
+            stage.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+            window.addEventListener('mouseup', end);
+
+            stage.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            stage.addEventListener('touchmove', e => {
+                if (e.touches.length === 1 && state.drag.active) {
+                    e.preventDefault();
+                    move(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: false });
+            stage.addEventListener('touchend', end);
         }
 
-        function drawCalibLine() {
-            const calibSvg = document.getElementById('calibSvg');
-            if (!overlayState.p1 || !overlayState.p2) return;
-            calibSvg.innerHTML = `
-                <line x1="${overlayState.p1.x}" y1="${overlayState.p1.y}" x2="${overlayState.p2.x}" y2="${overlayState.p2.y}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2"/>
-                <circle cx="${overlayState.p1.x}" cy="${overlayState.p1.y}" r="2" fill="#f59e0b" stroke="#09090b" stroke-width="0.75"/>
-                <circle cx="${overlayState.p2.x}" cy="${overlayState.p2.y}" r="2" fill="#f59e0b" stroke="#09090b" stroke-width="0.75"/>
+        // ============================================================
+        // DYNAMIC INPUT RENDERER
+        // ============================================================
+        function fieldHtml(id, label, val) {
+            return `
+                <div>
+                    <label for="inp-${id}" class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">${label}</label>
+                    <div class="relative">
+                        <input id="inp-${id}" type="number" step="0.0625" value="${val}"
+                            onfocus="setActiveField('${id}', '${label}')"
+                            oninput="onInputChange('${id}', this.value)"
+                            class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-lg px-2.5 py-2 text-sm font-mono font-bold text-white outline-none transition">
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500">in</span>
+                    </div>
+                </div>`;
+        }
+
+        function angleSelectHtml(id, label, current, options) {
+            const opts = options.map(o => `<option value="${o}" ${current === o ? 'selected' : ''}>${o}°</option>`).join('');
+            return `
+                <div>
+                    <label for="sel-${id}" class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">${label}</label>
+                    <select id="sel-${id}" onchange="onAngleChange('${id}', this.value)"
+                        class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 rounded-lg px-2.5 py-2 text-sm font-mono font-bold text-amber-400 outline-none transition">
+                        ${opts}
+                    </select>
+                </div>`;
+        }
+
+        function renderInputs() {
+            const c = document.getElementById('inputsContainer');
+            const title = document.getElementById('bendTitle');
+            const sub = document.getElementById('bendSubtitle');
+            const i = state.inputs;
+            let html = '';
+
+            if (state.bendType === 'stub90') {
+                title.textContent = '90° Stub-Up Bend';
+                sub.textContent = 'Measure from end';
+                html = `<div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('stubHeight', 'Desired Stub Height', i.stubHeight)}
+                    ${fieldHtml('conduitLen', 'Conduit Stick Length', i.conduitLen)}
+                </div>`;
+                setActiveField('stubHeight', 'Desired Stub Height');
+            } else if (state.bendType === 'offset') {
+                title.textContent = state.offsetCount === 1 ? 'Single Offset Bend' : `${state.offsetCount} Consecutive Offsets`;
+                sub.textContent = '2 bends per offset';
+                html = `<div class="flex items-center gap-1.5 mb-1">
+                    ${[1, 2, 3].map(n => `<button type="button" onclick="setOffsetCount(${n})" class="btn-press flex-1 py-1 rounded-md border text-[10px] font-bold transition ${state.offsetCount === n ? 'border-amber-500 bg-amber-500/20 text-amber-400' : 'border-zinc-700 bg-zinc-950 text-zinc-400'}">${n} Offset${n > 1 ? 's' : ''}</button>`).join('')}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('offsetDistToObst', 'Dist. to Obstacle', i.offsetDistToObst)}
+                    ${fieldHtml('conduitLen', 'Conduit Stick Length', i.conduitLen)}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('offsetHeight', 'Offset 1 Height', i.offsetHeight)}
+                    ${angleSelectHtml('offsetAngle', 'Offset 1 Angle', i.offsetAngle, ['10', '22.5', '30', '45', '60'])}
+                </div>`;
+                if (state.offsetCount >= 2) {
+                    html += `<div class="pt-1 border-t border-zinc-800/80 grid grid-cols-3 gap-1.5">
+                        ${fieldHtml('offsetGap1', 'Gap 1→2', i.offsetGap1)}
+                        ${fieldHtml('offsetHeight2', 'Offset 2 Ht', i.offsetHeight2)}
+                        ${angleSelectHtml('offsetAngle2', 'Angle 2', i.offsetAngle2, ['10', '22.5', '30', '45', '60'])}
+                    </div>`;
+                }
+                if (state.offsetCount >= 3) {
+                    html += `<div class="pt-1 border-t border-zinc-800/80 grid grid-cols-3 gap-1.5">
+                        ${fieldHtml('offsetGap2', 'Gap 2→3', i.offsetGap2)}
+                        ${fieldHtml('offsetHeight3', 'Offset 3 Ht', i.offsetHeight3)}
+                        ${angleSelectHtml('offsetAngle3', 'Angle 3', i.offsetAngle3, ['10', '22.5', '30', '45', '60'])}
+                    </div>`;
+                }
+                setActiveField('offsetHeight', 'Offset 1 Height');
+            } else if (state.bendType === 'stubOffset') {
+                title.textContent = state.comboOffsetCount === 1 ? '90° Stub + 1 Offset' : '90° Stub + 2 Offsets';
+                sub.textContent = 'Bend offset first, 90° last';
+                html = `<div class="flex items-center gap-1.5 mb-1">
+                    ${[1, 2].map(n => `<button type="button" onclick="setComboOffsetCount(${n})" class="btn-press flex-1 py-1 rounded-md border text-[10px] font-bold transition ${state.comboOffsetCount === n ? 'border-amber-500 bg-amber-500/20 text-amber-400' : 'border-zinc-700 bg-zinc-950 text-zinc-400'}">90° + ${n} Offset${n > 1 ? 's' : ''}</button>`).join('')}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('stubOffHeight', '90° Stub Height', i.stubOffHeight)}
+                    ${fieldHtml('stubOffRun', 'Run: 90° Back to Off 1', i.stubOffRun)}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('stubOffRise', 'Offset 1 Height', i.stubOffRise)}
+                    ${angleSelectHtml('stubOffAngle', 'Offset 1 Angle', i.stubOffAngle, ['10', '22.5', '30', '45', '60'])}
+                </div>`;
+                if (state.comboOffsetCount >= 2) {
+                    html += `<div class="pt-1 border-t border-zinc-800/80 grid grid-cols-3 gap-1.5">
+                        ${fieldHtml('stubOffGap', 'Gap 1→2', i.stubOffGap)}
+                        ${fieldHtml('stubOffRise2', 'Offset 2 Ht', i.stubOffRise2)}
+                        ${angleSelectHtml('stubOffAngle2', 'Angle 2', i.stubOffAngle2, ['10', '22.5', '30', '45', '60'])}
+                    </div>`;
+                }
+                html += `<div class="pt-1">${fieldHtml('conduitLen', 'Conduit Stick Length', i.conduitLen)}</div>`;
+                setActiveField('stubOffHeight', '90° Stub Height');
+            } else if (state.bendType === 'saddle3') {
+                title.textContent = '3-Point Saddle';
+                sub.textContent = 'Over small round pipe';
+                html = `<div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('s3Height', 'Obstacle Height', i.s3Height)}
+                    ${fieldHtml('s3Center', 'Dist. to Center', i.s3Center)}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${angleSelectHtml('s3Angle', 'Center Angle', i.s3Angle, ['22.5', '30', '45'])}
+                    ${fieldHtml('conduitLen', 'Conduit Stick Length', i.conduitLen)}
+                </div>`;
+                setActiveField('s3Height', 'Obstacle Height');
+            } else if (state.bendType === 'saddle4') {
+                title.textContent = '4-Point Saddle';
+                sub.textContent = 'Over square/wide obstacle';
+                html = `<div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('s4Height', 'Obstacle Height', i.s4Height)}
+                    ${fieldHtml('s4Width', 'Obstacle Width', i.s4Width)}
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    ${fieldHtml('s4DistStart', 'Dist. to Start', i.s4DistStart)}
+                    ${angleSelectHtml('s4Angle', 'Bend Angle', i.s4Angle, ['22.5', '30', '45'])}
+                    ${fieldHtml('conduitLen', 'Stick Len', i.conduitLen)}
+                </div>`;
+                setActiveField('s4Height', 'Obstacle Height');
+            } else if (state.bendType === 'back2back') {
+                title.textContent = 'Back-to-Back 90°';
+                sub.textContent = 'Use ★ Star mark for 2nd 90°';
+                html = `<div class="grid grid-cols-2 gap-2">
+                    ${fieldHtml('b2bStub1', '1st Stub Height', i.b2bStub1)}
+                    ${fieldHtml('b2bDist', 'Back-to-Back Dist.', i.b2bDist)}
+                </div>
+                <div class="pt-1">${fieldHtml('conduitLen', 'Conduit Stick Length', i.conduitLen)}</div>`;
+                setActiveField('b2bDist', 'Back-to-Back Dist.');
+            }
+            c.innerHTML = html;
+        }
+
+        // ============================================================
+        // BENDING ORDER BADGE HELPER
+        // ============================================================
+        function seqBadge(num, label, mark, dir) {
+            return `<div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-md px-2 py-1 text-[10px]">
+                <span class="w-4 h-4 rounded-full bg-amber-500 text-zinc-950 font-black flex items-center justify-center text-[9px] shrink-0">${num}</span>
+                <div>
+                    <div class="font-bold text-white leading-tight">${label} <span class="text-amber-400 font-mono">${mark}</span></div>
+                    <div class="text-[9px] text-zinc-400 leading-tight">${dir}</div>
+                </div>
+            </div>`;
+        }
+
+        function resultCard(label, val, sub = '', accent = false) {
+            return `<div class="bg-zinc-950 border ${accent ? 'border-amber-500/40' : 'border-zinc-800'} rounded-lg p-2">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-zinc-500">${label}</div>
+                <div class="text-base font-mono font-extrabold ${accent ? 'text-amber-400' : 'text-white'} leading-tight mt-0.5">${val}</div>
+                ${sub ? `<div class="text-[9px] text-zinc-400 mt-0.5">${sub}</div>` : ''}
+            </div>`;
+        }
+
+        function stepItem(n, text) {
+            return `<li class="flex gap-2 items-start text-[11px] text-zinc-300 leading-snug">
+                <span class="w-4 h-4 rounded-full bg-zinc-800 border border-zinc-700 text-amber-400 font-bold text-[9px] flex items-center justify-center shrink-0 mt-0.5">${n}</span>
+                <span>${text}</span>
+            </li>`;
+        }
+
+        // ============================================================
+        // REALISTIC METALLIC PIPE & 1-GANG WP BOX SVG HELPERS
+        // ============================================================
+        function renderMetallicPipe(d, cap = 'butt') {
+            return `
+                <path d="${d}" fill="none" stroke="#000" stroke-opacity="0.48" stroke-width="24" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(0, 2.5)"/>
+                <path d="${d}" fill="none" stroke="#52525b" stroke-width="20" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#a1a1aa" stroke-width="14.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#e4e4e7" stroke-width="7.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
             `;
         }
 
-        function applyCalibrationScale() {
-            if (!overlayState.p1 || !overlayState.p2) return;
-            const dx = overlayState.p2.x - overlayState.p1.x;
-            const dy = overlayState.p2.y - overlayState.p1.y;
-            const pxDist = Math.hypot(dx, dy);
-            if (pxDist < 8) return;
-
-            // Standard 1-Gang WP box is 2.75" wide.
-            // Our base SVG draws the box at ~10-11 SVG units per inch.
-            const pxPerIn = pxDist / 2.75;
-            const stageWidth = document.getElementById('diagramStage').getBoundingClientRect().width || 360;
-            const svgPxPerUnit = stageWidth / 420;
-            const baseBoxWidthPx = (2.75 * 10) * svgPxPerUnit;
-            const newScale = Math.max(0.25, Math.min(4.0, (pxDist / baseBoxWidthPx)));
-
-            overlayState.scale = newScale;
-            const scaleSlider = document.getElementById('scaleSlider');
-            if (scaleSlider) scaleSlider.value = newScale;
-            updateOverlayTransform();
-            document.getElementById('scaleStatusText').textContent = `Scaled: ${pxPerIn.toFixed(1)} px/in`;
-            toggleCalibrateMode();
-            showToast('Scaled to 1-Gang Box (2.75")!');
+        function renderWPBoxSvg(cx, cy, pxPerIn) {
+            if (!state.showWPBox) return '';
+            const ppi = state.hasPhoto ? Math.max(pxPerIn, 12) : pxPerIn;
+            const w = 2.75 * ppi;
+            const h = 4.5 * ppi;
+            const x = cx - w / 2;
+            const y = cy - h / 2;
+            return `
+                <g class="wp-box-group">
+                    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#3f3f46" fill-opacity="0.92" stroke="#a1a1aa" stroke-width="2"/>
+                    <rect x="${x + 4}" y="${y + 4}" width="${Math.max(4, w - 8)}" height="${Math.max(4, h - 8)}" rx="2" fill="none" stroke="#71717a" stroke-width="1" stroke-dasharray="3,2"/>
+                    <circle cx="${cx}" cy="${y + 5}" r="2" fill="#d4d4d8"/>
+                    <circle cx="${cx}" cy="${y + h - 5}" r="2" fill="#d4d4d8"/>
+                    <text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="#e4e4e7" font-size="${Math.max(9, Math.min(12, ppi * 0.8))}" font-weight="800" font-family="ui-monospace, monospace">1-G</text>
+                </g>`;
         }
 
-        function initOverlayListeners() {
-            const stage = document.getElementById('diagramStage');
-            const start = (e) => {
-                if (!overlayState.hasPhoto) return;
-                const pt = getStagePoint(e);
-                if (overlayState.calibrating) {
-                    overlayState.p1 = pt;
-                    overlayState.p2 = pt;
-                    drawCalibLine();
-                } else {
-                    overlayState.dragging = true;
-                    overlayState.startX = pt.x;
-                    overlayState.startY = pt.y;
-                    overlayState.origX = overlayState.x;
-                    overlayState.origY = overlayState.y;
-                }
-            };
-            const move = (e) => {
-                if (!overlayState.hasPhoto) return;
-                if (overlayState.calibrating && overlayState.p1) {
-                    e.preventDefault();
-                    overlayState.p2 = getStagePoint(e);
-                    drawCalibLine();
-                } else if (overlayState.dragging) {
-                    e.preventDefault();
-                    const pt = getStagePoint(e);
-                    overlayState.x = overlayState.origX + (pt.x - overlayState.startX);
-                    overlayState.y = overlayState.origY + (pt.y - overlayState.startY);
-                    updateOverlayTransform();
-                }
-            };
-            const end = () => {
-                if (overlayState.calibrating && overlayState.p1 && overlayState.p2) {
-                    applyCalibrationScale();
-                    overlayState.p1 = null;
-                    overlayState.p2 = null;
-                }
-                overlayState.dragging = false;
-            };
+        function getWPBoxAnchor(cx, cy, pxPerIn) {
+            const ppi = state.hasPhoto ? Math.max(pxPerIn, 12) : pxPerIn;
+            const hw = (2.75 * ppi) / 2;
+            const hh = (4.5 * ppi) / 2;
+            if (!state.showWPBox) return { ax: cx, ay: cy, rot: 0 };
+            switch (state.wpBoxSide) {
+                case 'top':    return { ax: cx, ay: cy - hh, rot: -90 };
+                case 'bottom': return { ax: cx, ay: cy + hh, rot: 90 };
+                case 'left':   return { ax: cx - hw, ay: cy, rot: 180 };
+                case 'right':
+                default:       return { ax: cx + hw, ay: cy, rot: 0 };
+            }
+        }
 
-            stage.addEventListener('mousedown', start);
-            stage.addEventListener('mousemove', move);
-            window.addEventListener('mouseup', end);
-            stage.addEventListener('touchstart', start, { passive: false });
-            stage.addEventListener('touchmove', move, { passive: false });
-            window.addEventListener('touchend', end);
+        function getPipeTransform(anchorX, anchorY, baseX, baseY, rot) {
+            if (!state.wpBoxFlip) {
+                return `translate(${anchorX - baseX}, ${anchorY - baseY}) rotate(${rot} ${baseX} ${baseY})`;
+            }
+            return `translate(${anchorX - baseX}, ${anchorY - baseY}) rotate(${rot} ${baseX} ${baseY}) translate(${baseX}, ${baseY}) scale(1, -1) translate(${-baseX}, ${-baseY})`;
+        }
+
+        // ============================================================
+        // CALCULATE & RENDER ALL
+        // ============================================================
+        function calculateAndRender() {
+            const spec = PIPE_SPECS[state.pipeSize];
+            const i = state.inputs;
+            const stickLen = Math.max(1, i.conduitLen || 120);
+            const warnings = [];
+            let seqHtml = '';
+            let resHtml = '';
+            let stepsHtml = '';
+
+            if (state.bendType === 'stub90') {
+                const stub = i.stubHeight || 0;
+                const mark = stub - spec.deduct;
+
+                if (stub < spec.deduct) {
+                    warnings.push(`Desired stub height (${formatMeas(stub)}) is shorter than the ${spec.label} bender deduct (${spec.deduct}"). Add at least ${formatMeas(spec.deduct - stub)}.`);
+                }
+                if (stub > stickLen) {
+                    warnings.push(`Desired stub height (${formatMeas(stub)}) exceeds conduit stick length (${formatMeas(stickLen)}).`);
+                }
+
+                seqHtml = seqBadge(1, '90° Stub', '▲ Arrow', 'Bend Up to 90°');
+                resHtml = resultCard('Mark on Pipe', formatMeas(mark), `Height − ${spec.deduct}" deduct`, true)
+                        + resultCard('90° Deduct', `${spec.deduct}"`, `Approx. gain: ${spec.gainStr}`)
+                        + resultCard('Remaining Leg', formatMeas(stickLen - stub), `From ${formatMeas(stickLen)} stick`)
+                        + resultCard('Approx. Gain', spec.gainStr, `${spec.label} shoe`);
+                stepsHtml = stepItem(1, `Measure from the end of the conduit and make a mark at <strong>${formatMeas(mark)}</strong>.`)
+                          + stepItem(2, `Line up your mark with the <strong>▲ Arrow</strong> on the ${spec.label} bender shoe.`)
+                          + stepItem(3, `Pull the handle smoothly until the vertical leg reads <strong>90°</strong> (stub ≈ <strong>${formatMeas(stub)}</strong>).`);
+                state.copySummary = `${spec.label} 90° Stub-Up\nMark: ${formatMeas(mark)} (Stub: ${formatMeas(stub)}, Deduct: ${spec.deduct}")`;
+
+            } else if (state.bendType === 'offset') {
+                const h1 = i.offsetHeight || 0;
+                const c1 = BEND_CONSTANTS[i.offsetAngle];
+                const dist1 = h1 * c1.mult;
+                const shrink1 = h1 * c1.shrink;
+                const o1 = i.offsetDistToObst + shrink1;
+                const o2 = o1 - dist1;
+
+                if (dist1 < spec.minSpacing) {
+                    const minH = spec.minSpacing / c1.mult;
+                    warnings.push(`Offset 1 spacing (${formatMeas(dist1)}) is too tight for a ${spec.label} shoe (min ${spec.minSpacing}"). Increase height to ${formatMeas(minH)} or pick a smaller angle.`);
+                }
+                if (o2 < 1) {
+                    warnings.push(`Offset 1 mark O2 (${formatMeas(o2)}) falls off the end of the pipe. Increase "Dist. to Obstacle" by at least ${formatMeas(1 - o2)}.`);
+                }
+
+                let totalUsed = o1 + shrink1;
+                seqHtml = seqBadge(1, 'Off 1 Bend 1', '▲ Arrow', 'Bend Up')
+                        + seqBadge(2, 'Off 1 Bend 2', '▲ Arrow', 'Flip 180° / Down');
+                resHtml = resultCard('Offset 1 Dist.', formatMeas(dist1), `Mult: ${c1.mult} (${i.offsetAngle}°)`, true)
+                        + resultCard('Offset 1 Shrink', formatMeas(shrink1), `${c1.shrinkStr} per inch`)
+                        + resultCard('Mark 1 (O1)', formatMeas(o1), 'Near obstacle')
+                        + resultCard('Mark 2 (O2)', formatMeas(o2), 'Toward end');
+
+                if (state.offsetCount >= 2) {
+                    const h2 = i.offsetHeight2 || 0;
+                    const c2 = BEND_CONSTANTS[i.offsetAngle2];
+                    const dist2 = h2 * c2.mult;
+                    const shrink2 = h2 * c2.shrink;
+                    totalUsed += (i.offsetGap1 || 0) + dist2 + shrink2;
+                    if (dist2 < spec.minSpacing) {
+                        warnings.push(`Offset 2 spacing (${formatMeas(dist2)}) is too tight (min ${spec.minSpacing}").`);
+                    }
+                    seqHtml += seqBadge(3, 'Off 2 Bend 1', '▲ Arrow', 'Up/Down')
+                             + seqBadge(4, 'Off 2 Bend 2', '▲ Arrow', 'Flip 180°');
+                    resHtml += resultCard('Offset 2 Dist.', formatMeas(dist2), `Shrink: ${formatMeas(shrink2)}`, true)
+                             + resultCard('Gap 1 → 2', formatMeas(i.offsetGap1 || 0), 'Straight run');
+                }
+                if (state.offsetCount >= 3) {
+                    const h3 = i.offsetHeight3 || 0;
+                    const c3 = BEND_CONSTANTS[i.offsetAngle3];
+                    const dist3 = h3 * c3.mult;
+                    const shrink3 = h3 * c3.shrink;
+                    totalUsed += (i.offsetGap2 || 0) + dist3 + shrink3;
+                    if (dist3 < spec.minSpacing) {
+                        warnings.push(`Offset 3 spacing (${formatMeas(dist3)}) is too tight (min ${spec.minSpacing}").`);
+                    }
+                    seqHtml += seqBadge(5, 'Off 3 Bend 1', '▲ Arrow', 'Up/Down')
+                             + seqBadge(6, 'Off 3 Bend 2', '▲ Arrow', 'Flip 180°');
+                    resHtml += resultCard('Offset 3 Dist.', formatMeas(dist3), `Shrink: ${formatMeas(shrink3)}`, true)
+                             + resultCard('Gap 2 → 3', formatMeas(i.offsetGap2 || 0), 'Straight run');
+                }
+                if (totalUsed > stickLen) {
+                    warnings.push(`Total pipe used (${formatMeas(totalUsed)}) exceeds stick length (${formatMeas(stickLen)}) by ${formatMeas(totalUsed - stickLen)}.`);
+                }
+                stepsHtml = stepItem(1, `Make mark <strong>O1</strong> at <strong>${formatMeas(o1)}</strong> and mark <strong>O2</strong> at <strong>${formatMeas(o2)}</strong>.`)
+                          + stepItem(2, `Align <strong>O2</strong> on the <strong>▲ Arrow</strong> and bend to <strong>${i.offsetAngle}°</strong>.`)
+                          + stepItem(3, `Flip the pipe 180°, slide <strong>O1</strong> to the <strong>▲ Arrow</strong>, and bend back to <strong>${i.offsetAngle}°</strong>.`);
+                state.copySummary = `${spec.label} Offset (${state.offsetCount})\nO1: ${formatMeas(o1)} | O2: ${formatMeas(o2)}\nDist: ${formatMeas(dist1)} | Total Used: ${formatMeas(totalUsed)}`;
+
+            } else if (state.bendType === 'stubOffset') {
+                const stub = i.stubOffHeight || 0;
+                const run = i.stubOffRun || 0;
+                const h1 = i.stubOffRise || 0;
+                const c1 = BEND_CONSTANTS[i.stubOffAngle];
+                const dist1 = h1 * c1.mult;
+                const shrink1 = h1 * c1.shrink;
+                const mark90 = stub - spec.deduct;
+                let totalUsed = stub + run + shrink1;
+
+                if (stub < spec.deduct) {
+                    warnings.push(`90° stub (${formatMeas(stub)}) is shorter than deduct (${spec.deduct}"). Add ${formatMeas(spec.deduct - stub)}.`);
+                }
+                if (dist1 < spec.minSpacing) {
+                    warnings.push(`Offset 1 spacing (${formatMeas(dist1)}) is too tight (min ${spec.minSpacing}").`);
+                }
+                if (run < 6) {
+                    warnings.push(`Run from 90° to Offset (${formatMeas(run)}) is very short (recommend ≥ 6"). Add ${formatMeas(6 - run)}.`);
+                }
+
+                seqHtml = seqBadge(1, 'Off 1 Bend 1', '▲ Arrow', 'Bend Up')
+                        + seqBadge(2, 'Off 1 Bend 2', '▲ Arrow', 'Flip 180° / Down')
+                        + seqBadge(3, '90° Stub', '▲ Arrow', 'Bend Last');
+                resHtml = resultCard('90° Mark', formatMeas(mark90), 'Bend 90° last', true)
+                        + resultCard('Offset 1 Dist.', formatMeas(dist1), `Shrink: ${formatMeas(shrink1)}`, true);
+
+                if (state.comboOffsetCount >= 2) {
+                    const h2 = i.stubOffRise2 || 0;
+                    const c2 = BEND_CONSTANTS[i.stubOffAngle2];
+                    const dist2 = h2 * c2.mult;
+                    const shrink2 = h2 * c2.shrink;
+                    totalUsed += (i.stubOffGap || 0) + dist2 + shrink2;
+                    seqHtml += seqBadge(4, 'Off 2', '▲ Arrow', 'Do before 90°');
+                    resHtml += resultCard('Offset 2 Dist.', formatMeas(dist2), `Shrink: ${formatMeas(shrink2)}`);
+                }
+                resHtml += resultCard('Total Pipe Used', formatMeas(totalUsed), `Rem: ${formatMeas(stickLen - totalUsed)}`);
+                if (totalUsed > stickLen) {
+                    warnings.push(`Total pipe used (${formatMeas(totalUsed)}) exceeds stick length (${formatMeas(stickLen)}) by ${formatMeas(totalUsed - stickLen)}.`);
+                }
+                stepsHtml = stepItem(1, `Bend Offset 1 first (spacing <strong>${formatMeas(dist1)}</strong> at <strong>${i.stubOffAngle}°</strong>).`)
+                          + stepItem(2, `Measure from the back of the offset toward the end and mark the <strong>90° stub at ${formatMeas(mark90)}</strong>.`)
+                          + stepItem(3, `Align the 90° mark on the <strong>▲ Arrow</strong> and bend to <strong>90°</strong>.`);
+                state.copySummary = `${spec.label} 90° + Offset\n90° Mark: ${formatMeas(mark90)}\nOffset 1 Dist: ${formatMeas(dist1)} | Total Used: ${formatMeas(totalUsed)}`;
+
+            } else if (state.bendType === 'saddle3') {
+                const h = i.s3Height || 0;
+                const center = i.s3Center || 0;
+                const ang = i.s3Angle;
+                const halfAng = Number(ang) / 2;
+                const mult = ang === '45' ? 2.5 : ang === '30' ? 3.5 : 4.5;
+                const shrinkPerIn = ang === '45' ? 0.1875 : 0.125;
+                const shrink = h * shrinkPerIn;
+                const leg = h * mult;
+                const mCenter = center + shrink;
+                const m1 = mCenter - leg;
+                const m3 = mCenter + leg;
+
+                if (m1 < 1) {
+                    warnings.push(`First mark M1 (${formatMeas(m1)}) falls off the pipe. Increase "Dist. to Center" by at least ${formatMeas(1 - m1)}.`);
+                }
+                if (m3 > stickLen) {
+                    warnings.push(`Last mark M3 (${formatMeas(m3)}) exceeds stick length (${formatMeas(stickLen)}) by ${formatMeas(m3 - stickLen)}.`);
+                }
+                seqHtml = seqBadge(1, 'Center Mark', '◆ Notch', `Bend ${ang}° Up`)
+                        + seqBadge(2, 'Side 1 (M1)', '▲ Arrow', `Flip / ${halfAng}°`)
+                        + seqBadge(3, 'Side 2 (M3)', '▲ Arrow', `${halfAng}° Back`);
+                resHtml = resultCard('Center (M2)', formatMeas(mCenter), 'Use ◆ Notch', true)
+                        + resultCard('Side Marks (M1/M3)', `${formatMeas(m1)} / ${formatMeas(m3)}`, `±${formatMeas(leg)} from M2`)
+                        + resultCard('Total Shrink', formatMeas(shrink), `${ang}° center bend`)
+                        + resultCard('Stick Used', formatMeas(m3), `Rem: ${formatMeas(stickLen - m3)}`);
+                stepsHtml = stepItem(1, `Mark center at <strong>${formatMeas(mCenter)}</strong>, then measure <strong>${formatMeas(leg)}</strong> each side for M1 &amp; M3.`)
+                          + stepItem(2, `Bend center mark on the <strong>◆ Notch</strong> to <strong>${ang}°</strong>.`)
+                          + stepItem(3, `Flip pipe 180° and bend M1 &amp; M3 on the <strong>▲ Arrow</strong> to <strong>${halfAng}°</strong>.`);
+                state.copySummary = `${spec.label} 3-Point Saddle (${ang}°)\nM1: ${formatMeas(m1)} | M2: ${formatMeas(mCenter)} | M3: ${formatMeas(m3)}`;
+
+            } else if (state.bendType === 'saddle4') {
+                const h = i.s4Height || 0;
+                const w = i.s4Width || 0;
+                const c = BEND_CONSTANTS[i.s4Angle];
+                const dist = h * c.mult;
+                const shrink = h * c.shrink;
+                const m2 = (i.s4DistStart || 0) + shrink;
+                const m1 = m2 - dist;
+                const m3 = m2 + w;
+                const m4 = m3 + dist;
+
+                if (dist < spec.minSpacing) {
+                    warnings.push(`Leg spacing (${formatMeas(dist)}) is too tight (min ${spec.minSpacing}").`);
+                }
+                if (m1 < 1) {
+                    warnings.push(`First mark M1 (${formatMeas(m1)}) is off the pipe. Increase "Dist. to Start" by ${formatMeas(1 - m1)}.`);
+                }
+                if (m4 > stickLen) {
+                    warnings.push(`Last mark M4 (${formatMeas(m4)}) exceeds stick length by ${formatMeas(m4 - stickLen)}.`);
+                }
+                seqHtml = seqBadge(1, 'M1', '▲ Arrow', `Up ${i.s4Angle}°`)
+                        + seqBadge(2, 'M2', '▲ Arrow', 'Flip 180°')
+                        + seqBadge(3, 'M3', '▲ Arrow', 'Flip 180°')
+                        + seqBadge(4, 'M4', '▲ Arrow', 'Flip 180°');
+                resHtml = resultCard('M1 / M2', `${formatMeas(m1)} / ${formatMeas(m2)}`, 'First offset', true)
+                        + resultCard('M3 / M4', `${formatMeas(m3)} / ${formatMeas(m4)}`, 'Return offset', true)
+                        + resultCard('Leg Spacing', formatMeas(dist), `Shrink: ${formatMeas(shrink)}`)
+                        + resultCard('Stick Used', formatMeas(m4), `Rem: ${formatMeas(stickLen - m4)}`);
+                stepsHtml = stepItem(1, `Bend the first offset using <strong>M1 &amp; M2</strong> at <strong>${i.s4Angle}°</strong>.`)
+                          + stepItem(2, `Slide to <strong>M3 &amp; M4</strong>, flip the pipe to mirror, and bend back down to <strong>${i.s4Angle}°</strong>.`);
+                state.copySummary = `${spec.label} 4-Point Saddle (${i.s4Angle}°)\nM1: ${formatMeas(m1)} | M2: ${formatMeas(m2)} | M3: ${formatMeas(m3)} | M4: ${formatMeas(m4)}`;
+
+            } else if (state.bendType === 'back2back') {
+                const s1 = i.b2bStub1 || 0;
+                const d = i.b2bDist || 0;
+                const m1 = s1 - spec.deduct;
+                const totalUsed = s1 + d;
+
+                if (s1 < spec.deduct) {
+                    warnings.push(`1st stub (${formatMeas(s1)}) is shorter than deduct (${spec.deduct}"). Add ${formatMeas(spec.deduct - s1)}.`);
+                }
+                if (d < 10) {
+                    warnings.push(`Back-to-back distance (${formatMeas(d)}) is very tight for a hand bender (recommend ≥ 10").`);
+                }
+                if (totalUsed > stickLen) {
+                    warnings.push(`Total pipe used (${formatMeas(totalUsed)}) exceeds stick length by ${formatMeas(totalUsed - stickLen)}.`);
+                }
+                seqHtml = seqBadge(1, '1st 90°', '▲ Arrow', 'Bend Up')
+                        + seqBadge(2, '2nd 90°', '★ Star', 'Back to Back');
+                resHtml = resultCard('1st 90° Mark', formatMeas(m1), 'Place on ▲ Arrow', true)
+                        + resultCard('2nd 90° Mark', formatMeas(d), 'Place on ★ Star', true)
+                        + resultCard('Total Pipe Used', formatMeas(totalUsed), `Rem: ${formatMeas(stickLen - totalUsed)}`)
+                        + resultCard('Bender Deduct', `${spec.deduct}"`, spec.label);
+                stepsHtml = stepItem(1, `Bend the 1st 90° at <strong>${formatMeas(m1)}</strong> on the <strong>▲ Arrow</strong>.`)
+                          + stepItem(2, `Hook a tape on the back of the 1st 90°, measure <strong>${formatMeas(d)}</strong>, align on the <strong>★ Star</strong>, and bend to <strong>90°</strong>.`);
+                state.copySummary = `${spec.label} Back-to-Back 90°\n1st 90° (▲): ${formatMeas(m1)}\n2nd 90° (★): ${formatMeas(d)}`;
+            }
+
+            // Update Warnings
+            const warnEl = document.getElementById('warningBanner');
+            const warnTxt = document.getElementById('warningText');
+            const inWarnEl = document.getElementById('inputWarningBanner');
+            const inWarnTxt = document.getElementById('inputWarningText');
+            if (warnings.length > 0) {
+                const msg = warnings.join(' • ');
+                warnTxt.textContent = msg;
+                inWarnTxt.textContent = msg;
+                warnEl.classList.remove('hidden');
+                inWarnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+                inWarnEl.classList.add('hidden');
+            }
+
+            document.getElementById('bendSequenceGrid').innerHTML = seqHtml;
+            document.getElementById('resultsGrid').innerHTML = resHtml;
+            document.getElementById('stepsList').innerHTML = stepsHtml;
+
+            drawSvgDiagram();
+        }
+
+        // ============================================================
+        // SVG DIAGRAM RENDERER (Always Visible Metallic Pipe + WP Box)
+        // ============================================================
+        function getLabelUnflip(rot = 0) {
+            const unRotate = rot !== 0 ? `rotate(${-rot})` : '';
+            const flipScale = state.wpBoxFlip ? 'scale(1, -1)' : '';
+            return `${unRotate} ${flipScale}`.trim();
+        }
+
+        function renderPipeMark(x, y, symbol, text, dy = -26, color = '#f59e0b', rot = 0) {
+            const unflip = getLabelUnflip(rot);
+            const textY = dy < 0 ? dy - 4 : dy + 14;
+            return `
+                <g>
+                    <line x1="${x}" y1="${y - 10}" x2="${x}" y2="${y + 10}" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
+                    <g transform="translate(${x}, ${y})">
+                        <g transform="${unflip}">
+                            <text x="0" y="${textY}" text-anchor="middle" fill="${color}" font-size="14.5" font-weight="700" font-family="Inter, system-ui, sans-serif">${symbol} ${text}</text>
+                        </g>
+                    </g>
+                </g>
+            `;
+        }
+
+        function renderStubIndicator(x, topY, botY, text, rot = 0) {
+            const unflip = getLabelUnflip(rot);
+            const midY = (topY + botY) / 2;
+            return `
+                <g>
+                    <line x1="${x}" y1="${topY}" x2="${x}" y2="${botY}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4" stroke-linecap="round"/>
+                    <g transform="translate(${x + 10}, ${midY})">
+                        <g transform="${unflip}">
+                            <text x="0" y="4" text-anchor="start" fill="#38bdf8" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">${text}</text>
+                        </g>
+                    </g>
+                </g>
+            `;
+        }
+
+        function renderHorizIndicator(x1, x2, y, text, rot = 0) {
+            const unflip = getLabelUnflip(rot);
+            const midX = (x1 + x2) / 2;
+            return `
+                <g>
+                    <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4" stroke-linecap="round"/>
+                    <g transform="translate(${midX}, ${y + 16})">
+                        <g transform="${unflip}">
+                            <text x="0" y="0" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700" font-family="Inter, system-ui, sans-serif">${text}</text>
+                        </g>
+                    </g>
+                </g>
+            `;
+        }
+
+        function drawSvgDiagram() {
+            const svg = document.getElementById('bendDiagram');
+            const i = state.inputs;
+            const spec = PIPE_SPECS[state.pipeSize];
+            const boxPxPerIn = 14;
+
+            // Shift the 1-Gang WP Box based on pipe entry side so the full conduit always stays visible
+            let cx = 200;
+            let cy = 150;
+            if (!state.hasPhoto && state.showWPBox) {
+                switch (state.wpBoxSide) {
+                    case 'right':  cx = 40;  cy = 185; break;
+                    case 'left':   cx = 360; cy = 185; break;
+                    case 'top':    cx = 200; cy = 285; break;
+                    case 'bottom': cx = 200; cy = 10;  break;
+                }
+            } else {
+                cx = 110;
+                cy = 135;
+            }
+            const { ax, ay, rot } = getWPBoxAnchor(cx, cy, boxPxPerIn);
+
+            let pathD = '';
+            let marksSvg = '';
+            let baseX = 70;
+            let baseY = 185;
+
+            if (state.bendType === 'stub90') {
+                const stub = Math.max(0, i.stubHeight || 0);
+                const mark = stub - spec.deduct;
+                const stubLegPx = Math.min(135, Math.max(32, stub * 4.5));
+                const cornerX = 235;
+                const topY = baseY - stubLegPx;
+                const markX = Math.max(baseX + 24, Math.min(cornerX - 22, 192 - (12 - stub) * 2));
+                pathD = `M ${baseX} ${baseY} L ${cornerX - 20} ${baseY} Q ${cornerX} ${baseY} ${cornerX} ${baseY - 20} L ${cornerX} ${topY}`;
+                marksSvg = renderPipeMark(markX, baseY, '▲', `Mark: ${formatMeas(mark)}`, 22, '#f59e0b', rot)
+                         + renderStubIndicator(cornerX + 18, topY, baseY - 12, `Stub: ${formatMeas(stub)}`, rot);
+            } else if (state.bendType === 'offset') {
+                const c1 = BEND_CONSTANTS[i.offsetAngle];
+                const h1 = Math.max(0, i.offsetHeight || 0);
+                const dist1 = h1 * c1.mult;
+                const shrink1 = h1 * c1.shrink;
+                const o1 = (i.offsetDistToObst || 0) + shrink1;
+                const o2 = o1 - dist1;
+                const rise = Math.min(95, Math.max(20, h1 * 11));
+                const d1Px = Math.min(115, Math.max(32, dist1 * 4.2));
+
+                if (state.offsetCount === 1) {
+                    const m1x = 145;
+                    const m2x = m1x + d1Px;
+                    pathD = `M ${baseX} ${baseY} L ${m1x} ${baseY} L ${m2x} ${baseY - rise} L ${Math.min(365, m2x + 95)} ${baseY - rise}`;
+                    marksSvg = renderPipeMark(m1x, baseY, '▲', `M1 (${i.offsetAngle}°)`, 18, '#f59e0b', rot)
+                             + renderPipeMark(m2x, baseY - rise, '▲', `M2 (${i.offsetAngle}°)`, -18, '#f59e0b', rot)
+                             + renderStubIndicator(Math.min(375, m2x + 108), baseY - rise, baseY, `Rise: ${formatMeas(h1)}`, rot)
+                             + renderHorizIndicator(m1x, m2x, baseY + 34, `Dist: ${formatMeas(dist1)}`, rot);
+                } else if (state.offsetCount === 2) {
+                    const h2 = Math.max(0, i.offsetHeight2 || 0);
+                    const c2 = BEND_CONSTANTS[i.offsetAngle2];
+                    const dist2 = h2 * c2.mult;
+                    const r2 = Math.min(70, Math.max(18, h2 * 9));
+                    const d2Px = Math.min(85, Math.max(26, dist2 * 3.5));
+                    const m1x = 120;
+                    const m2x = m1x + Math.min(75, d1Px);
+                    const m3x = m2x + 42;
+                    const m4x = m3x + d2Px;
+                    const endY = baseY - rise + r2;
+                    pathD = `M ${baseX} ${baseY} L ${m1x} ${baseY} L ${m2x} ${baseY - rise} L ${m3x} ${baseY - rise} L ${m4x} ${endY} L ${Math.min(375, m4x + 55)} ${endY}`;
+                    marksSvg = renderPipeMark(m1x, baseY, '▲', `M1 (${i.offsetAngle}°)`, 18, '#f59e0b', rot)
+                             + renderPipeMark(m2x, baseY - rise, '▲', `M2 (${i.offsetAngle}°)`, -18, '#f59e0b', rot)
+                             + renderPipeMark(m3x, baseY - rise, '▲', `M3 (${i.offsetAngle2}°)`, -18, '#f59e0b', rot)
+                             + renderPipeMark(m4x, endY, '▲', `M4 (${i.offsetAngle2}°)`, 18, '#f59e0b', rot)
+                             + renderStubIndicator(Math.min(380, m4x + 68), baseY - rise, baseY, `Rise 1: ${formatMeas(h1)}`, rot)
+                             + renderHorizIndicator(m1x, m2x, baseY + 34, `D1: ${formatMeas(dist1)}`, rot)
+                             + renderHorizIndicator(m3x, m4x, endY + 34, `D2: ${formatMeas(dist2)}`, rot);
+                } else {
+                    const h2 = Math.max(0, i.offsetHeight2 || 0);
+                    const c2 = BEND_CONSTANTS[i.offsetAngle2];
+                    const dist2 = h2 * c2.mult;
+                    const h3 = Math.max(0, i.offsetHeight3 || 0);
+                    const c3 = BEND_CONSTANTS[i.offsetAngle3];
+                    const dist3 = h3 * c3.mult;
+                    const r1Px = Math.min(55, Math.max(16, h1 * 8));
+                    const r2Px = Math.min(45, Math.max(14, h2 * 7));
+                    const r3Px = Math.min(55, Math.max(16, h3 * 8));
+                    pathD = `M ${baseX} ${baseY} L 115 ${baseY} L 158 ${baseY - r1Px} L 198 ${baseY - r1Px} L 240 ${baseY - r1Px + r2Px} L 278 ${baseY - r1Px + r2Px} L 318 ${baseY - r1Px + r2Px - r3Px} L 365 ${baseY - r1Px + r2Px - r3Px}`;
+                    marksSvg = renderPipeMark(115, baseY, '▲', '1A', 18, '#f59e0b', rot)
+                             + renderPipeMark(158, baseY - r1Px, '▲', '1B', -18, '#f59e0b', rot)
+                             + renderPipeMark(198, baseY - r1Px, '▲', '2A', -18, '#f59e0b', rot)
+                             + renderPipeMark(240, baseY - r1Px + r2Px, '▲', '2B', 18, '#f59e0b', rot)
+                             + renderPipeMark(278, baseY - r1Px + r2Px, '▲', '3A', 18, '#f59e0b', rot)
+                             + renderPipeMark(318, baseY - r1Px + r2Px - r3Px, '▲', '3B', -18, '#f59e0b', rot)
+                             + renderStubIndicator(376, baseY - r1Px + r2Px - r3Px, baseY, `H1: ${formatMeas(h1)}`, rot)
+                             + renderHorizIndicator(115, 158, baseY + 34, `D1: ${formatMeas(dist1)}`, rot)
+                             + renderHorizIndicator(198, 240, baseY + 34, `D2: ${formatMeas(dist2)}`, rot)
+                             + renderHorizIndicator(278, 318, baseY + 52, `D3: ${formatMeas(dist3)}`, rot);
+                }
+            } else if (state.bendType === 'stubOffset') {
+                const stub = Math.max(0, i.stubOffHeight || 0);
+                const mark90 = stub - spec.deduct;
+                const h1 = Math.max(0, i.stubOffRise || 0);
+                const c1 = BEND_CONSTANTS[i.stubOffAngle];
+                const dist1 = h1 * c1.mult;
+                const rise = Math.min(75, Math.max(18, h1 * 10));
+                const d1Px = Math.min(85, Math.max(28, dist1 * 3.5));
+                const stubPx = Math.min(105, Math.max(28, stub * 3.8));
+                const m1x = 120;
+                const m2x = m1x + d1Px;
+                const stubX = Math.min(320, m2x + 75);
+                const offY = baseY - rise;
+                const topY = offY - stubPx;
+                pathD = `M ${baseX} ${baseY} L ${m1x} ${baseY} L ${m2x} ${offY} L ${stubX} ${offY} L ${stubX} ${topY}`;
+                marksSvg = renderPipeMark(m1x, baseY, '▲', `M1 (${i.stubOffAngle}°)`, 18, '#f59e0b', rot)
+                         + renderPipeMark(m2x, offY, '▲', `M2 (${i.stubOffAngle}°)`, -18, '#f59e0b', rot)
+                         + renderPipeMark(stubX, offY, '▲', `90° ${formatMeas(mark90)}`, 18, '#f59e0b', rot)
+                         + renderStubIndicator(stubX + 18, topY, offY, `Stub: ${formatMeas(stub)}`, rot)
+                         + renderStubIndicator(m2x + 14, offY, baseY, `Rise: ${formatMeas(h1)}`, rot)
+                         + renderHorizIndicator(m1x, m2x, baseY + 34, `Dist: ${formatMeas(dist1)}`, rot);
+                if (state.comboOffsetCount >= 2) {
+                    const h2 = Math.max(0, i.stubOffRise2 || 0);
+                    const c2 = BEND_CONSTANTS[i.stubOffAngle2];
+                    const dist2 = h2 * c2.mult;
+                    marksSvg += renderHorizIndicator(m2x, stubX, offY + 34, `Off 2: ${formatMeas(dist2)}`, rot);
+                }
+            } else if (state.bendType === 'saddle3') {
+                const h = Math.max(0, i.s3Height || 0);
+                const center = i.s3Center || 0;
+                const ang = i.s3Angle;
+                const mult = ang === '45' ? 2.5 : ang === '30' ? 3.5 : 4.5;
+                const shrinkPerIn = ang === '45' ? 0.1875 : 0.125;
+                const shrink = h * shrinkPerIn;
+                const mCenter = center + shrink;
+                const m1 = mCenter - h * mult;
+                const m3 = mCenter + h * mult;
+                const rise = Math.min(85, Math.max(22, h * 12));
+                const halfSpanPx = Math.min(85, Math.max(26, h * mult * 3.2));
+                const cxMark = 210;
+                const m1x = cxMark - halfSpanPx;
+                const m3x = cxMark + halfSpanPx;
+                pathD = `M ${baseX} ${baseY} L ${m1x} ${baseY} L ${cxMark} ${baseY - rise} L ${m3x} ${baseY} L ${Math.min(365, m3x + 65)} ${baseY}`;
+                marksSvg = renderPipeMark(m1x, baseY, '▲', `M1 ${formatMeas(m1)}`, 18, '#f59e0b', rot)
+                         + renderPipeMark(cxMark, baseY - rise, '◆', `M2 ${formatMeas(mCenter)}`, -18, '#f59e0b', rot)
+                         + renderPipeMark(m3x, baseY, '▲', `M3 ${formatMeas(m3)}`, 18, '#f59e0b', rot)
+                         + renderStubIndicator(cxMark + 16, baseY - rise, baseY, `Ht: ${formatMeas(h)}`, rot)
+                         + renderHorizIndicator(m1x, m3x, baseY + 34, `Span: ${formatMeas(h * mult * 2)}`, rot);
+            } else if (state.bendType === 'saddle4') {
+                const h = Math.max(0, i.s4Height || 0);
+                const w = Math.max(0, i.s4Width || 0);
+                const c = BEND_CONSTANTS[i.s4Angle];
+                const dist = h * c.mult;
+                const shrink = h * c.shrink;
+                const m2 = (i.s4DistStart || 0) + shrink;
+                const m1 = m2 - dist;
+                const m3 = m2 + w;
+                const m4 = m3 + dist;
+                const rise = Math.min(85, Math.max(22, h * 12));
+                const dPx = Math.min(65, Math.max(22, dist * 3.2));
+                const wPx = Math.min(105, Math.max(24, w * 4.5));
+                const m1x = 120;
+                const m2x = m1x + dPx;
+                const m3x = m2x + wPx;
+                const m4x = m3x + dPx;
+                pathD = `M ${baseX} ${baseY} L ${m1x} ${baseY} L ${m2x} ${baseY - rise} L ${m3x} ${baseY - rise} L ${m4x} ${baseY} L ${Math.min(370, m4x + 50)} ${baseY}`;
+                marksSvg = renderPipeMark(m1x, baseY, '▲', `M1 (${i.s4Angle}°)`, 18, '#f59e0b', rot)
+                         + renderPipeMark(m2x, baseY - rise, '▲', `M2 (${i.s4Angle}°)`, -18, '#f59e0b', rot)
+                         + renderPipeMark(m3x, baseY - rise, '▲', `M3 (${i.s4Angle}°)`, -18, '#f59e0b', rot)
+                         + renderPipeMark(m4x, baseY, '▲', `M4 (${i.s4Angle}°)`, 18, '#f59e0b', rot)
+                         + renderStubIndicator(m3x + 16, baseY - rise, baseY, `Ht: ${formatMeas(h)}`, rot)
+                         + renderHorizIndicator(m2x, m3x, baseY - rise - 24, `Width: ${formatMeas(w)}`, rot)
+                         + renderHorizIndicator(m1x, m2x, baseY + 34, `Dist: ${formatMeas(dist)}`, rot);
+            } else if (state.bendType === 'back2back') {
+                const stub1 = Math.max(0, i.b2bStub1 || 0);
+                const m1 = stub1 - spec.deduct;
+                const d = Math.max(0, i.b2bDist || 0);
+                const stubPx = Math.min(110, Math.max(28, stub1 * 4));
+                const b2bPx = Math.min(220, Math.max(60, d * 5.5));
+                const secondX = baseX + b2bPx;
+                pathD = `M ${baseX} ${baseY - stubPx} L ${baseX} ${baseY} L ${secondX} ${baseY} L ${secondX} ${baseY - stubPx}`;
+                marksSvg = renderPipeMark(baseX, baseY, '▲', `1st ${formatMeas(m1)}`, 18, '#f59e0b', rot)
+                         + renderPipeMark(secondX, baseY, '★', `2nd ${formatMeas(d)}`, 18, '#f59e0b', rot)
+                         + renderStubIndicator(secondX + 18, baseY - stubPx, baseY, `Stub: ${formatMeas(stub1)}`, rot)
+                         + renderHorizIndicator(baseX, secondX, baseY + 34, `B2B: ${formatMeas(d)}`, rot);
+            }
+
+            // Use a wide, centered viewBox when no photo is loaded so rotated pipes are never clipped
+            if (!state.hasPhoto) {
+                svg.setAttribute('viewBox', '-90 -40 580 380');
+            } else {
+                svg.setAttribute('viewBox', '0 0 420 260');
+            }
+
+            svg.innerHTML = `
+                <defs>
+                    <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#27272a" stroke-opacity="${state.hasPhoto ? '0' : '0.45'}" stroke-width="0.7"/>
+                    </pattern>
+                </defs>
+                ${state.hasPhoto ? '' : '<rect x="-90" y="-40" width="580" height="380" fill="url(#gridPat)"/>'}
+                <g transform="${getPipeTransform(ax, ay, baseX, baseY, rot)}">
+                    ${renderMetallicPipe(pathD, 'butt')}
+                    ${marksSvg}
+                </g>
+                ${renderWPBoxSvg(cx, cy, boxPxPerIn)}
+            `;
         }
 
         // ============================================================
@@ -1239,8 +1325,9 @@
             setPipeSize('0.5');
             setBendType('stub90');
             setWPBoxSide('right');
-            initOverlayListeners();
+            initDragHandlers();
         };
     </script>
 </body>
 </html>
+```
