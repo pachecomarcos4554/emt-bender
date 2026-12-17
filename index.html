@@ -308,7 +308,6 @@
             inputs: {
                 stubHeight: 12,
                 conduitLen: 120,
-                // Offsets
                 offsetHeight: 4,
                 offsetAngle: '30',
                 offsetDistToObst: 24,
@@ -318,7 +317,6 @@
                 offsetGap2: 12,
                 offsetHeight3: 3,
                 offsetAngle3: '30',
-                // 90 + Offset
                 stubOffHeight: 14,
                 stubOffRun: 18,
                 stubOffRise: 4,
@@ -326,16 +324,13 @@
                 stubOffGap: 10,
                 stubOffRise2: 3,
                 stubOffAngle2: '30',
-                // 3-pt saddle
                 s3Height: 4,
                 s3Center: 24,
                 s3Angle: '45',
-                // 4-pt saddle
                 s4Height: 4,
                 s4DistStart: 20,
                 s4Width: 10,
                 s4Angle: '30',
-                // Back-to-back 90
                 b2bDist: 28,
                 b2bStub1: 12
             },
@@ -764,11 +759,13 @@
         // ============================================================
         function renderMetallicPipe(d, cap = 'butt') {
             return `
-                <path d="${d}" fill="none" stroke="#000" stroke-opacity="0.48" stroke-width="24" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(0, 2.5)"/>
-                <path d="${d}" fill="none" stroke="#52525b" stroke-width="20" stroke-linecap="${cap}" stroke-linejoin="round"/>
-                <path d="${d}" fill="none" stroke="#a1a1aa" stroke-width="14.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
-                <path d="${d}" fill="none" stroke="#e4e4e7" stroke-width="7.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
-                <path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="24" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(0, 3)"/>
+                <path d="${d}" fill="none" stroke="#3f3f46" stroke-width="20.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#71717a" stroke-width="17" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#b4b8bf" stroke-width="12" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#e4e4e7" stroke-width="6.5" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.2" stroke-linecap="${cap}" stroke-linejoin="round"/>
+                <path d="${d}" fill="none" stroke="#27272a" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="10,8" stroke-linecap="${cap}" stroke-linejoin="round"/>
             `;
         }
 
@@ -1063,9 +1060,12 @@
         // SVG DIAGRAM RENDERER (Always Visible Metallic Pipe + WP Box)
         // ============================================================
         function getLabelUnflip(rot = 0) {
-            const unRotate = rot !== 0 ? `rotate(${-rot})` : '';
+            // In SVG, mirroring the parent group with scale(1, -1) flips the vertical axis.
+            // Counter-flipping scale(1, -1) first and then rotating by -rot keeps text upright
+            // across right (0), bottom (90), left (180), and top (-90) when mirrored.
             const flipScale = state.wpBoxFlip ? 'scale(1, -1)' : '';
-            return `${unRotate} ${flipScale}`.trim();
+            const unRotate = rot !== 0 ? `rotate(${-rot})` : '';
+            return `${flipScale} ${unRotate}`.trim();
         }
 
         function renderPipeMark(x, y, symbol, text, dy = -26, color = '#f59e0b', rot = 0) {
@@ -1119,7 +1119,6 @@
             const spec = PIPE_SPECS[state.pipeSize];
             const boxPxPerIn = 14;
 
-            // Shift the 1-Gang WP Box based on pipe entry side so the full conduit always stays visible
             let cx = 200;
             let cy = 150;
             if (!state.hasPhoto && state.showWPBox) {
@@ -1154,9 +1153,6 @@
                 const c1 = BEND_CONSTANTS[i.offsetAngle];
                 const h1 = Math.max(0, i.offsetHeight || 0);
                 const dist1 = h1 * c1.mult;
-                const shrink1 = h1 * c1.shrink;
-                const o1 = (i.offsetDistToObst || 0) + shrink1;
-                const o2 = o1 - dist1;
                 const rise = Math.min(95, Math.max(20, h1 * 11));
                 const d1Px = Math.min(115, Math.max(32, dist1 * 4.2));
 
@@ -1296,7 +1292,6 @@
                          + renderHorizIndicator(baseX, secondX, baseY + 34, `B2B: ${formatMeas(d)}`, rot);
             }
 
-            // Use a wide, centered viewBox when no photo is loaded so rotated pipes are never clipped
             if (!state.hasPhoto) {
                 svg.setAttribute('viewBox', '-90 -40 580 380');
             } else {
